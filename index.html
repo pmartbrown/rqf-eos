@@ -162,7 +162,7 @@
     <span><i class="dot pending"></i>Not tracked yet or not started</span>
   </div>
 </main>
-<footer class="wrap">Weekly data from the Strety scorecard sync on Dec 31, 2026, 9:15 PM MT. Monthly data from Switchbooks for RQF and BPA, pulled Dec 31, 2026, 11:55 PM MT, through Dec 31; posted entries only. December is not closed. Below each monthly revenue and funded-deal month is that month's goal; — means no goal was recorded.</footer>
+<footer class="wrap">Weekly data from the Strety scorecard sync on Dec 31, 2026, 9:15 PM MT. Monthly data from Switchbooks for RQF and BPA, pulled Dec 31, 2026, 11:55 PM MT, through Dec 31; posted entries only. December is not closed. Weekly Gross Revenue Collected uses the same definition and was verified against Switchbooks on Dec 31, 2026. Below each monthly revenue and funded-deal month is that month's goal; — means no goal was recorded.</footer>
 <script>
 
   var WEEKLY = [
@@ -176,7 +176,7 @@
     { name: "Funded Deals (Non VoF)", goal: "\u2265 2", target: 2, values: [2,1,3,3,2,1,3,3,3,3,5,1,8] },
     { name: "Funded Deals (VoF)", goal: "\u2265 1", target: 1, values: [0,1,0,1,0,0,2,1,2,0,1,0,3] },
     { name: "Capital Deployed", goal: "\u2265 $500,000", target: 500000, values: [63000,45000,1097356.59,912413.99,127000,892000,1874976.77,1084543.92,1784916.15,90113.06,1451721.38,234586.33,2010466.63], currency: true },
-    { name: "Gross Revenue Collected", goal: "\u2265 $10,000", target: 10000, values: [3389.32,7416.83,8560.76,24679.01,27542.25,13706.26,20216.64,5644.69,47213.44,9081.34,22124.75,8423.28,310.33], currency: true }
+    { name: "Gross Revenue Collected", goal: "\u2265 $10,000", note: "RQF + BPA · posted cash revenue", target: 10000, values: [3389.32,7416.83,8560.76,24679.01,27542.25,13706.26,20216.64,5644.69,47213.44,9081.34,22124.75,8423.28,310.33], currency: true }
   ];
   var REVENUE_GOALS = {"2026-12": 50000, "2027-01": 45000, "2027-02": 70000, "2027-03": 80000, "2027-04": 105000, "2027-05": 100000, "2027-06": 80000, "2027-07": 115000, "2027-08": 115000, "2027-09": 160000, "2027-10": 110000, "2027-11": 140000, "2027-12": 140000};
   var MONTHLY = [
@@ -229,6 +229,9 @@
   }
   var weekLabels=[];for(var w=0;w<13;w++)weekLabels.push(fmt(addDays(cur,-7*(12-w))));
   document.getElementById("tiles").innerHTML=WEEKLY.map(function(m){return tile(m,13,"Last 13 weeks",weekLabels);}).join("");
+
+  var revenueGoalCell=[...document.querySelectorAll("#tiles .tile")].find(function(t){return t.querySelector(".name").firstChild.textContent==="Gross Revenue Collected";});
+  if(revenueGoalCell)revenueGoalCell.querySelector(".goal").insertAdjacentHTML("afterend",'<div class="goal" style="font-size:11px;line-height:1.35;margin-top:4px">Deposits awaiting review are not included.</div>');
   var tracked=WEEKLY.filter(function(m){return m.values;});
   var met=tracked.filter(function(m){return status(m.values[12],m)==="green";}).length;
   document.querySelector("header.wrap").insertAdjacentHTML("beforeend",'<div class="summary">'+met+' of '+tracked.length+' tracked weekly goals met so far</div>');
