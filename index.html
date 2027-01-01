@@ -52,7 +52,7 @@
   .tile .goal{font-size:12px;color:var(--muted);margin-top:2px}
   .spark{margin-top:auto;padding-top:8px;display:flex;align-items:flex-end;gap:3px;height:30px}
   .spark i{flex:1;height:3px;border-radius:2px;background:var(--border-mid);opacity:.7}
-  .spark i.now{background:var(--accent);opacity:.55}
+  
   .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6b5206;background:var(--accent-light);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
   .q1{display:grid;grid-template-columns:1fr;gap:10px}
   @media (min-width:760px){.q1{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
@@ -76,8 +76,26 @@
   .spark i b{position:absolute;left:0;right:0;bottom:0;border-radius:2px 2px 0 0;background:var(--border-mid);height:3px}
   .spark i.green b{background:var(--green)}
   .spark i.red b{background:var(--red)}
-  .spark i.now b{outline:1px solid var(--accent);outline-offset:0}
-  .spark-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:3px}
+  .spark{display:block;margin-top:auto;height:62px;padding:8px 25px 0 0}
+  .plot{position:relative;display:flex;align-items:stretch;gap:3px;height:100%;width:100%;border-bottom:1px solid var(--border-mid)}
+  #monthly .plot{gap:5px}
+  .spark i b{border-radius:1px 1px 0 0;height:0}
+  .spark i.empty b{height:0}
+  .spark i.now b{outline:none}
+  .spark i.green.now b{background:repeating-linear-gradient(135deg,#75c3a7 0 2px,#d4f0e6 2px 4px);box-shadow:inset 0 1px 0 var(--green)}
+  .spark i.red.now b{background:repeating-linear-gradient(135deg,#e58c8c 0 2px,#fadede 2px 4px);box-shadow:inset 0 1px 0 var(--red)}
+  .goal-line{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--muted);z-index:2;pointer-events:none}
+  .goal-line span{position:absolute;left:100%;top:0;transform:translateY(-50%);padding-left:3px;font-size:9.5px;line-height:10px;color:var(--muted);white-space:nowrap;background:var(--surface)}
+  .chart-legend{font-size:12px;color:var(--text-2);margin:0 2px 9px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+  .chart-legend>span{display:inline-flex;align-items:center;gap:5px}
+  .key{display:inline-block;width:9px;height:10px;border-radius:1px}
+  .key.actual{background:linear-gradient(90deg,var(--green) 0 50%,var(--red) 50% 100%)}
+  .key.goalkey{width:15px;height:0;border-top:1px dashed var(--muted)}
+  .key.partial{background:repeating-linear-gradient(135deg,#75c3a7 0 2px,#d4f0e6 2px 4px);box-shadow:inset 0 1px 0 var(--green)}
+  section h2{margin-bottom:3px}
+  .spark-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px;padding-right:25px}
+  .month-labels{padding-right:25px}
+  .spark-axis .current{font-weight:600;color:var(--text-2)}
   .untracked{display:inline-block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:5px;vertical-align:middle}
   .summary{font-size:14px;color:var(--text-2);margin-top:2px}
 </style>
@@ -94,11 +112,13 @@
 <main class="wrap">
   <section aria-labelledby="weeklyHead">
     <h2 id="weeklyHead">Weekly <span>This week vs goal · last 13 weeks</span></h2>
+    <div class="chart-legend"><span><i class="key actual"></i>Bars = weekly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current partial week</span></div>
     <div class="tiles" id="tiles"></div>
   </section>
 
   <section aria-labelledby="monthlyHead">
     <h2 id="monthlyHead">Monthly <span id="curMonth">This month vs goal · last 6 months</span></h2>
+    <div class="chart-legend"><span><i class="key actual"></i>Bars = monthly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current month</span></div>
     <div class="tiles" id="monthly"></div>
   </section>
 
@@ -165,7 +185,7 @@
     for(var i=0;i<n;i++){
       var x=vals[i]; 
       if(x==null){bars+='<i class="empty" title="'+esc(labels[i])+': no data"><b></b></i>';continue;}
-      var ht=max>0?Math.max(8,Math.round(Math.abs(x)/max*100)):8;
+      var ht=max>0?Math.abs(x)/max*100:0;
       var s=status(x,m);
       bars+='<i class="'+s+(i===n-1?' now':'')+'" title="'+esc(labels[i]+": "+exact(x,m)+" ("+statusText(s)+")")+'"><b style="height:'+ht+'%"></b></i>';
     }
@@ -173,7 +193,7 @@
     var value=v==null?'—':(m.currency?money(v):String(v));
     return '<div class="tile"><div class="top"><div class="name">'+esc(m.name)+(m.isNew?'<span class="tag">New</span>':'')+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div><i class="dot '+st+'" title="'+(m.untracked?'Not tracked yet':statusText(st))+'" role="img" aria-label="'+(m.untracked?'Not tracked yet':statusText(st))+'"></i></div>'+
       '<div class="val '+(v==null?'missing':st)+'"'+(v==null?'':' title="'+esc(exact(v,m))+'"')+'>'+value+(m.untracked?'<span class="untracked">not tracked yet</span>':'')+'</div><div class="goal">Goal '+esc(m.goal)+'</div>'+
-      '<div class="spark" role="img" aria-label="'+esc(label+": "+desc)+'">'+bars+'</div>'+(extra||('<div class="spark-axis"><span>'+esc(labels[0])+'</span><span>'+esc(labels[n-1])+'</span></div>'))+'</div>';
+      '<div class="spark" role="img" aria-label="'+esc(label+": "+desc+"; goal: "+m.target)+'"><div class="plot">'+bars+'<div class="goal-line" style="bottom:'+(m.target/max*100)+'%" title="Goal '+esc(m.goal)+'"><span>goal</span></div></div></div>'+(extra||('<div class="spark-axis"><span>'+esc(labels[0])+'</span><span class="current">this wk</span></div>'))+'</div>';
   }
   var weekLabels=[];for(var w=0;w<13;w++)weekLabels.push(fmt(addDays(cur,-7*(12-w))));
   document.getElementById("tiles").innerHTML=WEEKLY.map(function(m){return tile(m,13,"Last 13 weeks",weekLabels);}).join("");
@@ -182,7 +202,7 @@
   document.querySelector("header.wrap").insertAdjacentHTML("beforeend",'<div class="summary">'+met+' of '+tracked.length+' tracked weekly goals met so far</div>');
 
   var monthLabels="", months=[];
-  for(var k=5;k>=0;k--){var md=new Date(2026,11-k,1);months.push(MON[md.getMonth()]);monthLabels+='<span>'+MON[md.getMonth()]+'</span>';}
+  for(var k=5;k>=0;k--){var md=new Date(2026,11-k,1);months.push(MON[md.getMonth()]);monthLabels+='<span'+(k===0?' class="current" style="font-weight:600"':'')+'>'+(k===0?'this mo':MON[md.getMonth()])+'</span>';}
   document.getElementById("curMonth").textContent="December 2026 · last 6 months";
   document.getElementById("monthly").innerHTML=MONTHLY.map(function(m){return tile(m,6,"Last 6 months",months,'<div class="month-labels">'+monthLabels+'</div>');}).join("");
 
