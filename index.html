@@ -1,2037 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Quick Funds — EOS Foundation | May 25, 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:           #f1f4f9;
-      --surface:      #ffffff;
-      --surface-2:    #f7f9fd;
-      --border:       #e3e9f4;
-      --border-mid:   #c8d3e8;
-      --text:         #0c1422;
-      --text-2:       #2d3f55;
-      --muted:        #607590;
-      --faint:        #96a8bf;
-      --accent:       #b8900a;
-      --accent-light: #fef3c7;
-      --accent-mid:   rgba(184,144,10,0.15);
-      --accent-dark:  #8a6b08;
-      --green:        #0a8f63;
-      --green-bg:     #eafaf4;
-      --green-border: #6dd4b0;
-      --amber:        #c97008;
-      --amber-bg:     #fff8eb;
-      --amber-border: #f0c050;
-      --red:          #c82020;
-      --red-bg:       #fef1f1;
-      --red-border:   #f0a0a0;
-      --blue:         #1d57d8;
-      --blue-bg:      #eef3ff;
-      --blue-border:  #8bb0f4;
-      --shadow-xs:    0 1px 2px rgba(12,20,34,0.04);
-      --shadow-sm:    0 1px 3px rgba(12,20,34,0.07), 0 1px 2px rgba(12,20,34,0.04);
-      --shadow:       0 2px 8px rgba(12,20,34,0.07), 0 1px 3px rgba(12,20,34,0.04);
-      --shadow-md:    0 6px 18px rgba(12,20,34,0.09), 0 2px 6px rgba(12,20,34,0.04);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c1422">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RQF Scorecard">
+<title>RQF Weekly Scorecard · Q1 2027</title>
+<style>
+  :root {
+    --bg: #f1f4f9; --surface: #ffffff; --surface-2: #f7f9fd;
+    --border: #e3e9f4; --border-mid: #c8d3e8;
+    --text: #0c1422; --text-2: #2d3f55; --muted: #607590; --faint: #96a8bf;
+    --accent: #b8900a; --accent-light: #fef3c7;
+    --green: #0a8f63; --green-bg: #eafaf4; --green-border: #6dd4b0;
+    --red: #c82020; --red-bg: #fef1f1; --red-border: #f0a0a0;
+    --pending-bg: #f1f4f9;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bar { height: 5px; background: linear-gradient(90deg, #7a5c00 0%, #c9a012 35%, #e8c040 60%, #c9a012 80%, #7a5c00 100%); }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 18px 16px 14px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.3px; }
+  .motto { color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .weekline { margin-top: 8px; color: var(--text-2); font-size: 14px; }
+  .weekline strong { color: var(--text); }
+  .notice {
+    margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+    background: var(--accent-light); color: #6b5206; font-size: 13px; font-weight: 500;
+  }
+  main { padding: 14px 12px 28px; }
+  h2 { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 18px 4px 8px; }
+  h2:first-child { margin-top: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(12,20,34,0.06); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--border); }
+  thead th { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.group td { background: var(--surface-2); font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-2); padding: 7px 10px; }
+  .num { color: var(--faint); font-variant-numeric: tabular-nums; width: 26px; padding-right: 0; }
+  .metric { font-weight: 600; }
+  .detail { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .owner { color: var(--text-2); white-space: nowrap; }
+  .goal { color: var(--text); }
+  .goal small { display: block; color: var(--muted); font-size: 12px; }
+  .goal.unset { color: var(--muted); font-style: italic; }
+  td.c, th.c { text-align: center; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill.pending { background: var(--pending-bg); color: var(--muted); border: 1px dashed var(--border-mid); }
+  .pill.green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .pill.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .val { color: var(--muted); font-size: 12.5px; font-style: italic; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 4px 0; font-size: 12.5px; color: var(--muted); }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hist th, .hist td { white-space: nowrap; padding: 8px 10px; font-size: 13px; }
+  .hist td.h, .hist th.h { text-align: center; color: var(--faint); }
+  .hist td.metric, .hist th.metric { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--border); white-space: normal; min-width: 170px; max-width: 240px; }
+  .hist th.metric { background: var(--surface-2); }
+  .hist tr.group td { position: sticky; left: 0; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 16px 28px; color: var(--muted); font-size: 12.5px; }
+  footer p + p { margin-top: 4px; }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* ── ACCENT BAR ──────────────────────────── */
-    .header-bar {
-      height: 5px;
-      background: linear-gradient(90deg, #7a5c00 0%, #c9a012 35%, #e8c040 60%, #c9a012 80%, #7a5c00 100%);
-    }
-
-    /* ── HEADER ─────────────────────────────── */
-    header {
-      background: linear-gradient(160deg, #f0f5ff 0%, #fafcff 45%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 56px 48px 48px;
-      text-align: center;
-      position: relative;
-    }
-    .eyebrow {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    header h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
-    header h1 em { color: var(--accent); font-style: normal; }
-    .subtitle {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0.3px;
-      margin-top: 6px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 28px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 5px 13px 5px 10px;
-      border-radius: 100px;
-      border: 1px solid;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      letter-spacing: 0.1px;
-    }
-    .b-green  { color: var(--green);  border-color: var(--green-border);  background: var(--green-bg); }
-    .b-amber  { color: var(--amber);  border-color: var(--amber-border);  background: var(--amber-bg); }
-    .b-muted  { color: var(--muted);  border-color: var(--border-mid);    background: var(--surface-2); }
-    .badge-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .b-green .badge-dot  { background: var(--green); }
-    .b-amber .badge-dot  { background: var(--amber); }
-    .b-muted .badge-dot  { background: var(--faint); }
-
-    /* ── NAV ─────────────────────────────────── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 0 rgba(12,20,34,0.04);
-      overflow-x: auto;
-    }
-    nav ul { display: flex; list-style: none; justify-content: center; padding: 0 16px; gap: 2px; min-width: max-content; margin: 0 auto; }
-    nav a {
-      display: block;
-      padding: 13px 14px;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.2px;
-      text-decoration: none;
-      color: var(--muted);
-      position: relative;
-      transition: color .18s;
-      white-space: nowrap;
-    }
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 14px; right: 14px;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px 2px 0 0;
-      transform: scaleX(0);
-      transition: transform .18s;
-    }
-    nav a:hover { color: var(--accent); }
-    nav a:hover::after { transform: scaleX(1); }
-
-    /* ── LAYOUT ──────────────────────────────── */
-    main { max-width: 1060px; margin: 0 auto; padding: 72px 40px 96px; }
-    section { margin-bottom: 84px; }
-
-    .sec-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .sec-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-light);
-      border: 1px solid rgba(184,144,10,0.22);
-      border-radius: 5px;
-      padding: 2px 8px;
-      flex-shrink: 0;
-    }
-    .sec-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
-    }
-    h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
-    }
-    .sec-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 32px;
-      line-height: 1.6;
-    }
-
-    /* ── DRAFT BANNER ────────────────────────── */
-    .draft-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      margin-bottom: 28px;
-      font-size: 12.5px;
-      color: var(--amber);
-    }
-    .draft-banner strong { font-weight: 600; }
-    .draft-icon { font-size: 15px; flex-shrink: 0; }
-
-    /* ── CORE VALUES ─────────────────────────── */
-    .value-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-
-    .value-row {
-      display: grid;
-      grid-template-columns: 48px 196px 1fr;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-      padding: 30px 0;
-      transition: background .15s;
-    }
-    .value-row:hover { background: rgba(184,144,10,0.025); }
-
-    .val-num {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--accent);
-      opacity: .16;
-      padding-top: 2px;
-    }
-    .val-left {
-      padding-right: 28px;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 8px;
-    }
-    .val-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-    .firing-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--red);
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-      border-radius: 4px;
-      padding: 3px 8px;
-      width: fit-content;
-    }
-    .val-right {
-      padding-left: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .val-body {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.72;
-    }
-    .val-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-style: italic;
-      line-height: 1.65;
-    }
-
-    /* ── CORE FOCUS ──────────────────────────── */
-    .focus-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-
-    .focus-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 0 0 12px 12px;
-      padding: 28px 30px;
-      box-shadow: var(--shadow);
-    }
-    .focus-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .focus-quote {
-      font-size: 1.02rem;
-      color: var(--text);
-      line-height: 1.72;
-      font-style: italic;
-    }
-
-    .bridge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 36px 40px;
-      box-shadow: var(--shadow);
-    }
-    .bridge-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--faint);
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .bridge-row {
-      display: grid;
-      grid-template-columns: 1fr 160px 1fr;
-      gap: 0;
-      align-items: center;
-    }
-    .bridge-side {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 24px;
-    }
-    .bridge-side-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .bridge-side-val {
-      font-size: .95rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-bottom: 8px;
-      letter-spacing: -0.2px;
-    }
-    .bridge-side-sub { font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
-    .bridge-mid { text-align: center; padding: 0 16px; }
-    .bridge-mid-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .bridge-arrows { font-size: 22px; color: var(--accent); opacity: .45; letter-spacing: 6px; margin-bottom: 6px; }
-    .bridge-mid-sub { font-size: 11px; color: var(--muted); line-height: 1.5; }
-    .bridge-footnote {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 24px;
-      font-style: italic;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── 10-YEAR TARGET ──────────────────────── */
-    .target-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .target-opt {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 22px;
-      cursor: default;
-      transition: border-color .18s, box-shadow .18s;
-    }
-    .target-opt.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-light);
-    }
-    .target-opt-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 10px;
-    }
-    .target-opt.active .target-opt-label { color: var(--accent); }
-    .target-opt-text {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.7;
-      font-style: italic;
-    }
-    .target-opt.active .target-opt-text { color: var(--text); font-weight: 500; }
-    .target-working {
-      background: var(--accent-light);
-      border: 1px solid rgba(184,144,10,0.3);
-      border-radius: 8px;
-      padding: 12px 18px;
-      font-size: 13px;
-      color: var(--accent-dark);
-      margin-top: 8px;
-    }
-    .target-working strong { font-weight: 600; }
-
-    /* ── MARKETING STRATEGY ──────────────────── */
-    .mkt-parts { display: flex; flex-direction: column; gap: 28px; }
-    .mkt-part {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-xs);
-    }
-    .mkt-head {
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .mkt-head-n {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--accent);
-      opacity: .22;
-      line-height: 1;
-    }
-    .mkt-head-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-    .mkt-body { padding: 24px 28px; }
-    .mkt-body p { font-size: 14px; color: var(--text-2); line-height: 1.72; }
-
-    .uniques-list { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
-    .unique-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .unique-n {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      border: 1px solid rgba(184,144,10,0.25);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .unique-content { flex: 1; }
-    .unique-title { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .unique-body { font-size: 13.5px; color: var(--text-2); line-height: 1.65; }
-
-    .process-steps { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
-    .process-step {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .process-step:last-child { border-bottom: none; }
-    .ps-n {
-      width: 28px; height: 28px;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .ps-content { flex: 1; }
-    .ps-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
-    .ps-desc { font-size: 13px; color: var(--text-2); line-height: 1.6; }
-
-    .guar-card {
-      background: linear-gradient(135deg, rgba(184,144,10,0.07) 0%, rgba(184,144,10,0.02) 100%);
-      border: 1px solid rgba(184,144,10,0.22);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      padding: 22px 24px;
-      font-size: 1.02rem;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.72;
-    }
-
-    /* ── 3-YEAR PICTURE ──────────────────────── */
-    .picture-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .pic-metric {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 0 0 10px 10px;
-      padding: 18px 18px;
-      box-shadow: var(--shadow-xs);
-    }
-    .pic-metric-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 8px;
-    }
-    .pic-metric-val {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-    .pic-metric-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
-
-    .picture-story {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 32px;
-      box-shadow: var(--shadow-xs);
-    }
-    .picture-story-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 14px;
-    }
-    .picture-story p {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.8;
-    }
-
-    /* ── 1-YEAR PLAN ─────────────────────────── */
-    .plan-layout { display: grid; grid-template-columns: 240px 1fr; gap: 14px; }
-    .plan-metrics {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .plan-metric {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-xs);
-    }
-    .plan-metric-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 6px;
-    }
-    .plan-metric-val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
-    .plan-metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-
-    .plan-goals-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
-      box-shadow: var(--shadow-xs);
-    }
-    .plan-goals-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .plan-goal {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .plan-goal:last-child { border-bottom: none; }
-    .plan-goal-n {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--accent);
-      opacity: .22;
-      line-height: 1;
-      flex-shrink: 0;
-      min-width: 22px;
-      padding-top: 2px;
-    }
-    .plan-goal-content { flex: 1; }
-    .plan-goal-title { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .plan-goal-body { font-size: 13px; color: var(--text-2); line-height: 1.6; }
-
-    /* ── Q3 ROCKS ────────────────────────────── */
-    .rocks-list { display: flex; flex-direction: column; gap: 10px; }
-    .rock-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 22px;
-      display: grid;
-      grid-template-columns: 1fr 140px 120px;
-      gap: 20px;
-      align-items: center;
-      box-shadow: var(--shadow-xs);
-      transition: box-shadow .15s;
-    }
-    .rock-item:hover { box-shadow: var(--shadow); }
-    .rock-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.45;
-    }
-    .rock-owner {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rock-owner-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--faint);
-      flex-shrink: 0;
-    }
-    .rock-status {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 100px;
-      border: 1px solid;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-    .rs-pending { color: var(--muted); border-color: var(--border-mid); background: var(--surface-2); }
-    .rs-progress { color: var(--amber); border-color: var(--amber-border); background: var(--amber-bg); }
-    .rs-done { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
-
-    .rocks-header {
-      display: grid;
-      grid-template-columns: 1fr 140px 120px;
-      gap: 20px;
-      padding: 0 22px 10px;
-    }
-    .rocks-header span {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--faint);
-    }
-
-    /* ── ACCOUNTABILITY CHART ────────────────── */
-    .ac-leadership {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .ac-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .ac-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      background: linear-gradient(135deg, rgba(184,144,10,0.08) 0%, rgba(184,144,10,0.03) 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .ac-card-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-    }
-    .ac-card-person {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .ac-card-body { padding: 18px 20px; }
-    .ac-list { list-style: none; }
-    .ac-list li {
-      font-size: 13.5px;
-      color: var(--text-2);
-      padding: 4px 0 4px 16px;
-      position: relative;
-      line-height: 1.55;
-    }
-    .ac-list li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .ac-note {
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 14px;
-      padding: 10px 14px;
-      background: var(--surface-2);
-      border-radius: 6px;
-      border-left: 3px solid var(--border-mid);
-      line-height: 1.55;
-    }
-
-    /* Org chart grouping for function cards */
-    .ac-fn-groups {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .ac-fn-group {}
-    .ac-fn-group-hdr {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 8px;
-      padding: 0 2px;
-    }
-    .ac-fn-group-hdr em {
-      font-style: normal;
-      color: var(--accent);
-    }
-    .ac-fn-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .ac-functions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .ac-fn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-xs);
-    }
-    .ac-fn-head {
-      padding: 12px 16px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-    }
-    .ac-fn-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-    .ac-fn-owner {
-      font-size: 10.5px;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-    .ac-fn-body { padding: 14px 16px; }
-    .ac-sub { margin-bottom: 13px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
-    .ac-sub:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .ac-sub-name {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-    .ac-sub-who { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-    .ac-sub-flag {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--amber);
-      margin-top: 3px;
-    }
-    .ac-sub-lock {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--red);
-      margin-top: 3px;
-    }
-
-    /* ── ISSUES ──────────────────────────────── */
-    .issues-list { display: flex; flex-direction: column; gap: 10px; }
-    .issue {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid;
-      border-radius: 0 10px 10px 0;
-      padding: 20px 24px 20px 20px;
-      box-shadow: var(--shadow-xs);
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-    }
-    .issue.p-high { border-left-color: var(--red); }
-    .issue.p-med  { border-left-color: var(--amber); }
-    .issue.p-low  { border-left-color: var(--blue); }
-    .issue-n {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--faint);
-      min-width: 20px;
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-    .issue-content { flex: 1; }
-    .issue-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 5px;
-      letter-spacing: -0.2px;
-      line-height: 1.4;
-    }
-    .issue-body { font-size: 13.5px; color: var(--text-2); line-height: 1.65; }
-    .issue-path {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-      line-height: 1.6;
-    }
-
-    /* ── SCORECARD EMBED ─────────────────────── */
-    .sc-embed {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-    .sc-live-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 20px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-    }
-    .sc-live-left { display: flex; align-items: center; }
-    .sc-live-dot {
-      width: 8px; height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 8px;
-      animation: sc-pulse 2.4s ease-in-out infinite;
-    }
-    @keyframes sc-pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
-    .sc-week-label { font-size: 13.5px; font-weight: 600; color: var(--text); }
-    .sc-live-right { display: flex; align-items: center; gap: 16px; }
-    .sc-tally { font-size: 12.5px; color: var(--muted); }
-    .sc-full-link {
-      font-size: 12.5px; font-weight: 600;
-      color: var(--blue); text-decoration: none;
-    }
-    .sc-full-link:hover { text-decoration: underline; }
-    .sc-loading { padding: 36px; text-align: center; color: var(--muted); font-size: 13.5px; }
-    /* Summary table */
-    .sc-table-wrap { overflow-x: auto; }
-    .sc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .sc-table th {
-      padding: 10px 16px;
-      text-align: left;
-      font-size: 10.5px; font-weight: 700;
-      letter-spacing: .8px; text-transform: uppercase;
-      color: var(--muted);
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .sc-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
-    .sc-table tbody tr:last-child td { border-bottom: none; }
-    .sc-table tbody tr:hover { background: rgba(29,87,216,0.03); }
-    .sc-metric-name { font-weight: 500; color: var(--text); }
-    .sc-owner {
-      font-size: 11px; font-weight: 600;
-      color: var(--muted); background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 100px;
-      padding: 2px 8px; white-space: nowrap;
-    }
-    .sc-target { color: var(--muted); font-size: 13px; }
-    .sc-val-green { color: var(--green); font-weight: 700; }
-    .sc-val-red   { color: var(--red);   font-weight: 700; }
-    .sc-val-neutral { color: var(--text-2); }
-    .sc-avg-green { color: var(--green); }
-    .sc-avg-red   { color: var(--red); }
-    /* Tape */
-    .sc-tape-section {
-      border-top: 1px solid var(--border);
-      padding: 0;
-    }
-    .sc-tape-label {
-      padding: 10px 16px 6px;
-      font-size: 10.5px; font-weight: 700;
-      letter-spacing: .8px; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .sc-tape-wrap { overflow-x: auto; padding: 0 0 4px; }
-    .sc-tape { border-collapse: collapse; font-size: 11.5px; min-width: 100%; }
-    .sc-tape th {
-      padding: 6px 8px; text-align: center;
-      font-size: 10px; font-weight: 700; color: var(--muted);
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .sc-tape th:first-child { text-align: left; padding-left: 16px; }
-    .sc-tape td { padding: 6px 8px; text-align: center; white-space: nowrap; }
-    .sc-tape td:first-child { text-align: left; padding-left: 16px; font-weight: 500; color: var(--text-2); font-size: 12px; }
-    .sc-t-green { color: var(--green); font-weight: 600; }
-    .sc-t-red   { color: var(--red);   font-weight: 600; }
-    .sc-t-na    { color: var(--faint); }
-    .sc-cur-row { background: var(--accent-light); }
-    .sc-cur-row td:first-child { color: var(--accent-dark); font-weight: 700; }
-    .sc-avg-row td { color: var(--muted); font-style: italic; font-size: 11px; border-top: 1px solid var(--border); }
-
-    /* ── FOOTER ──────────────────────────────── */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 36px 48px;
-      text-align: center;
-    }
-    footer .ft-title {
-      font-size: .9rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      margin-bottom: 6px;
-    }
-    footer p {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    /* ── DIVIDER ─────────────────────────────── */
-    .div {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, var(--border) 15%, var(--border) 85%, transparent 100%);
-      margin: 72px 0;
-    }
-
-    /* ── INLINE NOTE ─────────────────────────── */
-    .inline-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-style: italic;
-      padding: 10px 16px;
-      background: var(--surface-2);
-      border-radius: 6px;
-      border-left: 3px solid var(--border-mid);
-      margin-top: 16px;
-      line-height: 1.6;
-    }
-
-    /* ── RESPONSIVE ──────────────────────────── */
-    @media (max-width: 1000px) {
-      .picture-metrics { grid-template-columns: repeat(2, 1fr); }
-      .plan-layout { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 900px) {
-      .focus-pair { grid-template-columns: 1fr; }
-      .ac-leadership { grid-template-columns: 1fr; }
-      .ac-fn-groups { grid-template-columns: 1fr; }
-      .bridge-row { grid-template-columns: 1fr; }
-      .value-row { grid-template-columns: 40px 1fr; }
-      .val-left { grid-column: 2; border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
-      .val-right { grid-column: 2; padding-left: 0; }
-      .target-options { grid-template-columns: 1fr; }
-      .rock-item { grid-template-columns: 1fr; gap: 8px; }
-    }
-    @media (max-width: 640px) {
-      header { padding: 40px 24px 32px; }
-      header h1 { font-size: 2.2rem; }
-      main { padding: 48px 20px 72px; }
-      nav ul { justify-content: flex-start; gap: 0; }
-      .ac-fn-cols { grid-template-columns: 1fr; }
-      .value-row { grid-template-columns: 1fr; }
-      .val-num { display: none; }
-      .picture-metrics { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+  /* Phone layout: each metric becomes a compact block */
+  @media (max-width: 700px) {
+    .cur thead { display: none; }
+    .cur, .cur tbody, .cur tr, .cur td { display: block; width: 100%; }
+    .cur tr { padding: 10px 12px; border-bottom: 1px solid var(--border); position: relative; }
+    .cur tbody tr:last-child { border-bottom: none; }
+    .cur td { border: none; padding: 0; }
+    .cur td.num { display: none; }
+    .cur td.metric { padding-right: 84px; }
+    .cur td.status { position: absolute; top: 10px; right: 12px; width: auto; }
+    .cur tr.group { padding: 7px 12px; background: var(--surface-2); }
+    .cur tr.group td { background: transparent; padding: 0; }
+    .cur td.owner, .cur td.goal, .cur td.value { display: block; font-size: 13px; margin-top: 2px; }
+    .cur td.owner::before { content: "Owner: "; color: var(--muted); }
+    .cur td.goal::before { content: "Goal: "; color: var(--muted); font-style: normal; }
+    .cur td.value { display: none; }
+    .cur td.goal small { display: inline; }
+    .cur td.goal small::before { content: " "; }
+    h1 { font-size: 22px; }
+  }
+</style>
 </head>
 <body>
-
-<div class="header-bar"></div>
-
-<!-- HEADER -->
+<div class="bar"></div>
 <header>
-  <div class="eyebrow">EOS Foundation Session &nbsp;·&nbsp; May 25, 2026</div>
-  <h1>Real Quick <em>Funds</em></h1>
-  <div class="subtitle">Vision / Traction Organizer — Working Draft</div>
-  <div class="badges">
-    <span class="badge b-green"><span class="badge-dot"></span> Core Values — Locked</span>
-    <span class="badge b-green"><span class="badge-dot"></span> Core Focus — Locked</span>
-    <span class="badge b-amber"><span class="badge-dot"></span> V/TO Sections 3–8 — Working Draft</span>
-    <span class="badge b-amber"><span class="badge-dot"></span> Accountability Chart — Draft</span>
-    <span class="badge b-green"><span class="badge-dot"></span> Scorecard — Live</span>
+  <div class="wrap">
+    <div class="eyebrow">Real Quick Funds · EOS</div>
+    <h1>Weekly Scorecard · Q1 2027</h1>
+    <div class="motto">“Fund the 3%ers!”</div>
+    <div class="weekline">Current week: <strong id="curWeek">—</strong></div>
+    <div class="notice">Values are pending live data. Goals come from the 2027 Annual Planning Offsite (Dec 28–30) and the Dec 31 follow-up decisions.</div>
   </div>
 </header>
 
-<!-- NAV -->
-<nav>
-  <ul>
-    <li><a href="#values">Core Values</a></li>
-    <li><a href="#focus">Core Focus</a></li>
-    <li><a href="#target">10-Year Target</a></li>
-    <li><a href="#marketing">Marketing</a></li>
-    <li><a href="#picture">3-Year Picture</a></li>
-    <li><a href="#plan">1-Year Plan</a></li>
-    <li><a href="#rocks">Q3 Rocks</a></li>
-    <li><a href="#chart">Acct Chart</a></li>
-    <li><a href="#issues">Issues List</a></li>
-    <li><a href="#scorecard">Scorecard</a></li>
-    <li><a href="#discussion">Partner Topics</a></li>
-  </ul>
-</nav>
-
-<main>
-
-  <!-- ══════════════════ CORE VALUES ══════════════════ -->
-  <section id="values">
-    <div class="sec-label">
-      <span class="sec-tag">01</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Core Values</h2>
-    <p class="sec-desc">Authentic, not aspirational — these describe who RQF already is at its best. We hire, fire, reward, and recognize based on these five values.</p>
-
-    <div class="value-list">
-
-      <div class="value-row">
-        <div class="val-num">01</div>
-        <div class="val-left">
-          <div class="val-name">Stewardship</div>
-        </div>
-        <div class="val-right">
-          <div class="val-body">Responsible management of capital, relationships, and business operations. RQF operates as a fiduciary in practice — for fund investors, for clients' deals, and for internal records.</div>
-          <div class="val-note">Transparency earns trust. Trust earns more capital access.</div>
-        </div>
-      </div>
-
-      <div class="value-row">
-        <div class="val-num">02</div>
-        <div class="val-left">
-          <div class="val-name">Urgency</div>
-        </div>
-        <div class="val-right">
-          <div class="val-body">Every deal is treated like it can't wait. Speed and availability are both expressions of this value. If someone can't develop urgency, it is ultimately a fireable offense.</div>
-          <div class="val-note">Distinction: Speed = table stakes (Three Uniques). Urgency = the internal disposition that produces speed.</div>
-        </div>
-      </div>
-
-      <div class="value-row">
-        <div class="val-num">03</div>
-        <div class="val-left">
-          <div class="val-name">Diligence</div>
-        </div>
-        <div class="val-right">
-          <div class="val-body">Rigorous adherence to process and fiduciary responsibility. Proactive vigilance that supersedes process — you don't wait for a checklist to tell you something is wrong.</div>
-          <div class="val-note">Born from experience: missing steps cost the company ~$50K on a deal with forged signatures.</div>
-        </div>
-      </div>
-
-      <div class="value-row">
-        <div class="val-num">04</div>
-        <div class="val-left">
-          <div class="val-name">Integrity</div>
-          <div class="firing-pill">Immediate Firing Offense</div>
-        </div>
-        <div class="val-right">
-          <div class="val-body">Ethical conduct in every transaction — including protecting parties we're not obligated to protect. Zero tolerance for internal dishonesty or cover-ups.</div>
-          <div class="val-note">The only hard-line immediate termination standard. All other values: coach first. This one: no second chance.</div>
-        </div>
-      </div>
-
-      <div class="value-row">
-        <div class="val-num">05</div>
-        <div class="val-left">
-          <div class="val-name">Extra Mile</div>
-          <div style="font-size:10px;color:var(--faint);font-weight:500;letter-spacing:0.3px;">working label</div>
-        </div>
-        <div class="val-right">
-          <div class="val-body">You see something and you act — for a teammate, a client, a competitor, the community — without being asked. Goes beyond what's required in every direction.</div>
-          <div class="val-note">Label may still evolve. Closest references: Good Samaritan, Sam Gamgee (LOTR). "Go-Giver" resonates but is overused in the ecosystem.</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ CORE FOCUS ══════════════════ -->
-  <section id="focus">
-    <div class="sec-label">
-      <span class="sec-tag">02</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Core Focus</h2>
-    <p class="sec-desc">Two sentences. Maximum. This is your lane — everything else is a distraction.</p>
-
-    <div class="focus-pair">
-      <div class="focus-card">
-        <div class="focus-label">Purpose / Cause / Passion</div>
-        <div class="focus-quote">"To bridge protected capital and creative real estate opportunity — where investors earn exceptional returns and borrowers do more deals."</div>
-      </div>
-      <div class="focus-card">
-        <div class="focus-label">Niche</div>
-        <div class="focus-quote">"Escrowed transactional funding for creative real estate investors — powered by private capital earning institutional-level returns at bond-level risk."</div>
-      </div>
-    </div>
-
-    <div class="bridge">
-      <div class="bridge-title">The Two-Sided Bridge — How RQF Works</div>
-      <div class="bridge-row">
-        <div class="bridge-side">
-          <div class="bridge-side-label">Fund Investors</div>
-          <div class="bridge-side-val">12% Annual Returns</div>
-          <div class="bridge-side-sub">At bond-level risk via escrow protection. Capital contractually cannot leave escrow without returning to RQF.</div>
-        </div>
-        <div class="bridge-mid">
-          <div class="bridge-arrows">← →</div>
-          <div class="bridge-mid-name">Real Quick Funds</div>
-          <div class="bridge-mid-sub">Escrowed transactional capital</div>
-        </div>
-        <div class="bridge-side">
-          <div class="bridge-side-label">Borrowers</div>
-          <div class="bridge-side-val">Fast, Flexible Capital</div>
-          <div class="bridge-side-sub">EMD, double close, Morby/echo/stack methods. Structures traditional lenders won't touch.</div>
-        </div>
-      </div>
-      <div class="bridge-footnote">Deal type selection is driven by escrow security requirements — investor protection comes first, which defines the borrower products RQF can offer.</div>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ 10-YEAR TARGET ══════════════════ -->
-  <section id="target">
-    <div class="sec-label">
-      <span class="sec-tag">03</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>10-Year Target</h2>
-    <p class="sec-desc">One bold, specific, measurable goal. Big but believable. Every person on the team should be able to recite it.</p>
-
-    <div class="target-options">
-      <div class="target-opt active">
-        <div class="target-opt-label">🔒 Locked — May 2026</div>
-        <div class="target-opt-text">"$5M annual net income. 5 people or fewer. Paul and Justin both financially free — the business runs without them in the room."</div>
-      </div>
-    </div>
-
-    <div class="inline-note">Net income, not gross revenue — these are dramatically different numbers and the distinction matters. Revenue ladder: <strong>$75K/month gross by EOY 2026 → $200K by EOY 2027 → $300K by EOY 2028 → $600K by Year 10</strong>. At ~35% net margin, $600K/month gross produces ~$210K/month net — well above the $5M annual net target. Financial freedom threshold: $50K net/month to the company, target crossed by end of 2027. The "6 people or fewer" constraint is deliberate — this is not a headcount-growth company.</div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ MARKETING STRATEGY ══════════════════ -->
-  <section id="marketing">
-    <div class="sec-label">
-      <span class="sec-tag">04</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Marketing Strategy</h2>
-    <p class="sec-desc">Four components. Each one should be tight and specific. This is how RQF wins its ideal clients and turns away the wrong ones.</p>
-
-    <div class="draft-banner">
-      <span class="draft-icon">⚡</span>
-      <div><strong>Working Draft — Drafted from session context.</strong> Needs Paul + Justin review. Speed as a Unique is intentional — it's table stakes externally even though it's not a Core Value internally.</div>
-    </div>
-
-    <div class="mkt-parts">
-
-      <div class="mkt-part">
-        <div class="mkt-head">
-          <span class="mkt-head-n">1</span>
-          <span class="mkt-head-title">Target Market — The List</span>
-        </div>
-        <div class="mkt-body">
-          <p>Creative real estate investors who are already fluent in non-traditional financing — specifically active Gator method operators, subject-to and seller finance buyers, double-close wholesalers, and Morby/Stack/Echo method practitioners. Primary fishing pond: Pace Morby's Gator community, Sub2 Owners Club, Owner's Club, and local creative finance networks across the US.</p>
-          <p style="margin-top:12px;">These investors already understand the deal structure. RQF doesn't educate them on how creative finance works — we fund it. The secondary market is capital investors: high-net-worth individuals seeking 12%+ annual returns at bond-level risk through the fund.</p>
-        </div>
-      </div>
-
-      <div class="mkt-part">
-        <div class="mkt-head">
-          <span class="mkt-head-n">2</span>
-          <span class="mkt-head-title">Three Uniques</span>
-        </div>
-        <div class="mkt-body">
-          <div class="uniques-list">
-            <div class="unique-item">
-              <div class="unique-n">1</div>
-              <div class="unique-content">
-                <div class="unique-title">Speed that doesn't sleep</div>
-                <div class="unique-body">Same-day decisions. Next-day wires. Every deal is treated like it closes tomorrow — because it probably does. Our response time is a competitive advantage for every borrower we work with.</div>
-              </div>
-            </div>
-            <div class="unique-item">
-              <div class="unique-n">2</div>
-              <div class="unique-content">
-                <div class="unique-title">We speak your language</div>
-                <div class="unique-body">The only transactional funder fluent in Gator, Sub2, Morby, echo, and stack method deals. You don't have to explain the structure or educate the capital source. We already know. We just fund it.</div>
-              </div>
-            </div>
-            <div class="unique-item">
-              <div class="unique-n">3</div>
-              <div class="unique-content">
-                <div class="unique-title">Relationship capital</div>
-                <div class="unique-body">You get Paul or Justin on the phone. Not a call center, not a portal, not a "submit and wait." RQF invests in the relationship across every deal — our borrowers become long-term partners, not one-off transactions.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mkt-part">
-        <div class="mkt-head">
-          <span class="mkt-head-n">3</span>
-          <span class="mkt-head-title">Proven Process — The RQF Bridge</span>
-        </div>
-        <div class="mkt-body">
-          <div class="process-steps">
-            <div class="process-step">
-              <div class="ps-n">1</div>
-              <div class="ps-content">
-                <div class="ps-name">Connect</div>
-                <div class="ps-desc">Reach out through community, referral, or direct. 15-minute call to understand the deal and structure.</div>
-              </div>
-            </div>
-            <div class="process-step">
-              <div class="ps-n">2</div>
-              <div class="ps-content">
-                <div class="ps-name">Qualify</div>
-                <div class="ps-desc">Deal structure review: escrow security, timeline, deal type, amounts. Decision made same day.</div>
-              </div>
-            </div>
-            <div class="process-step">
-              <div class="ps-n">3</div>
-              <div class="ps-content">
-                <div class="ps-name">Commit</div>
-                <div class="ps-desc">Wire details confirmed, docs aligned with title and escrow. Paul or Justin signs off personally.</div>
-              </div>
-            </div>
-            <div class="process-step">
-              <div class="ps-n">4</div>
-              <div class="ps-content">
-                <div class="ps-name">Fund</div>
-                <div class="ps-desc">Capital deployed into escrow. Deal can close. Borrower has what they need.</div>
-              </div>
-            </div>
-            <div class="process-step">
-              <div class="ps-n">5</div>
-              <div class="ps-content">
-                <div class="ps-name">Close &amp; Return</div>
-                <div class="ps-desc">Deal executes. Capital returns to RQF. Relationship deepens — next deal conversation starts here.</div>
-              </div>
-            </div>
-          </div>
-          <div class="inline-note">"The RQF Bridge" ties directly to the Core Focus bridge metaphor. Alternative: "The Fast Bridge." Confirm the name with Justin.</div>
-        </div>
-      </div>
-
-      <div class="mkt-part">
-        <div class="mkt-head">
-          <span class="mkt-head-n">4</span>
-          <span class="mkt-head-title">Guarantee</span>
-        </div>
-        <div class="mkt-body">
-          <div class="guar-card">
-            "If your deal is in escrow and the structure qualifies — we fund it, or we tell you why it doesn't within 2 hours. No ghosting. No runaround. No surprises at the wire."
-          </div>
-          <div class="inline-note">This makes RQF's implicit promise explicit. "No ghosting" is a known frustration in the Gator community — naming it is a direct competitive shot. The 2-hour standard creates an internal accountability bar.</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ 3-YEAR PICTURE ══════════════════ -->
-  <section id="picture">
-    <div class="sec-label">
-      <span class="sec-tag">05</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>3-Year Picture</h2>
-    <p class="sec-desc">A vivid, specific picture of RQF by December 2028. Revenue, team, volume, operations. Be specific enough that you'd know if you got there.</p>
-
-    <div class="picture-metrics">
-      <div class="pic-metric">
-        <div class="pic-metric-label">Monthly Gross Revenue</div>
-        <div class="pic-metric-val">$300K+/month</div>
-        <div class="pic-metric-sub">$3.6M+ annually</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Team Size</div>
-        <div class="pic-metric-val">6 or fewer</div>
-        <div class="pic-metric-sub">Paul + Justin + ~4 key staff</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Deals / Month</div>
-        <div class="pic-metric-val">40–50</div>
-        <div class="pic-metric-sub">Funded deals per month</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Fund AUM</div>
-        <div class="pic-metric-val">$5M+</div>
-        <div class="pic-metric-sub">LP capital deployed</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">AI / Operations</div>
-        <div class="pic-metric-val">80%+ automated</div>
-        <div class="pic-metric-sub">AI handles execution; team handles judgment</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Paul's Role</div>
-        <div class="pic-metric-val">Capital, Community, Vision</div>
-        <div class="pic-metric-sub">Out of all execution</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Justin's Role</div>
-        <div class="pic-metric-val">Operations</div>
-        <div class="pic-metric-sub">Full-time, running the business</div>
-      </div>
-      <div class="pic-metric">
-        <div class="pic-metric-label">Financially Free</div>
-        <div class="pic-metric-val">$50K net/month</div>
-        <div class="pic-metric-sub">Company threshold — target crossed by end of 2027</div>
-      </div>
-    </div>
-
-    <div class="picture-story">
-      <div class="picture-story-label">What it looks, feels, and acts like</div>
-      <p>Paul and Justin meet weekly for 90 minutes. The business runs the rest of the week without them. AI and systems handle deal intake, documentation processing, and bookkeeping. Manoella and Alana run deal operations — Alana owns borrower communication from first contact through funded deal. A third ops team member joined within the first six months; a fourth completes the six-person team by Year 3. Every transaction moves through a documented, repeatable process — the same whether Paul is on a plane, at a fireside chat, or on a mission with Akemi.</p>
-      <p style="margin-top:16px;">The fund is fully capitalized. LP investors reinvest because returns are real and predictable. RQF is the first call in the Gator/Sub2/Morby ecosystem when a creative finance deal needs capital. The Skool Transactional Funding Hub community is a primary deal source — 40+ funded deals a month with a significant portion sourced from community relationships.</p>
-      <p style="margin-top:16px;">Paul spends his time on capital relationships, keynote talks, community events, and strategic vision. Justin manages the operation and the team. The company nets $50K/month — the financial freedom threshold both Paul and Justin defined at the outset — and both are building toward the 10-year target of $5M annual net income.</p>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ 1-YEAR PLAN ══════════════════ -->
-  <section id="plan">
-    <div class="sec-label">
-      <span class="sec-tag">06</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>1-Year Plan</h2>
-    <p class="sec-desc">Where RQF needs to be by December 31, 2026 to stay on track for the 3-Year Picture.</p>
-
-    <div class="plan-layout">
-      <div class="plan-metrics">
-        <div class="plan-metric">
-          <div class="plan-metric-label">Revenue Goal</div>
-          <div class="plan-metric-val">$75K+/month</div>
-          <div class="plan-metric-sub">2 consecutive months by Q4 2026</div>
-        </div>
-        <div class="plan-metric">
-          <div class="plan-metric-label">Skool Deal Flow</div>
-          <div class="plan-metric-val">15+ deals/month</div>
-          <div class="plan-metric-sub">From Transactional Funding Hub by EOY</div>
-        </div>
-        <div class="plan-metric">
-          <div class="plan-metric-label">Justin Threshold</div>
-          <div class="plan-metric-val">October 2026</div>
-          <div class="plan-metric-sub">Month 6 of $20K+ net<br>(clock started April 2026)</div>
-        </div>
-        <div class="plan-metric">
-          <div class="plan-metric-label">EOS Rhythm</div>
-          <div class="plan-metric-val">L10s weekly</div>
-          <div class="plan-metric-sub">Scorecard reviewed every week</div>
-        </div>
-        <div class="plan-metric">
-          <div class="plan-metric-label">Fund Capital</div>
-          <div class="plan-metric-val">$2M AUM</div>
-          <div class="plan-metric-sub">LP capital deployed by EOY</div>
-        </div>
-      </div>
-
-      <div class="plan-goals-card">
-        <div class="plan-goals-title">5 Most Important Things to Accomplish in 2026</div>
-
-        <div class="plan-goal">
-          <div class="plan-goal-n">1</div>
-          <div class="plan-goal-content">
-            <div class="plan-goal-title">Hit $75K gross/month</div>
-            <div class="plan-goal-body">Two consecutive months at $75K+ by Q4. The number that proves the model is scaling and keeps the revenue ladder on track ($200K by EOY 2027).</div>
-          </div>
-        </div>
-
-        <div class="plan-goal">
-          <div class="plan-goal-n">2</div>
-          <div class="plan-goal-content">
-            <div class="plan-goal-title">Ops team self-sufficient — Paul out of deal execution</div>
-            <div class="plan-goal-body">Alana fully running borrower communication. Next ops hire identified or started. Paul has zero recurring execution responsibilities in deal operations.</div>
-          </div>
-        </div>
-
-        <div class="plan-goal">
-          <div class="plan-goal-n">3</div>
-          <div class="plan-goal-content">
-            <div class="plan-goal-title">Fund at $2M AUM</div>
-            <div class="plan-goal-body">Pinecone Capital fully operational with $2M in LP capital deployed. Enough that RQF isn't scrambling on large deals or high-volume weeks.</div>
-          </div>
-        </div>
-
-        <div class="plan-goal">
-          <div class="plan-goal-n">4</div>
-          <div class="plan-goal-content">
-            <div class="plan-goal-title">EOS rhythm running — not just drafted</div>
-            <div class="plan-goal-body">Weekly L10s, Scorecard, and Rocks in active use every week. The system is actually running, not just documented on paper.</div>
-          </div>
-        </div>
-
-        <div class="plan-goal">
-          <div class="plan-goal-n">5</div>
-          <div class="plan-goal-content">
-            <div class="plan-goal-title">15+ funded deals/month from Skool by EOY</div>
-            <div class="plan-goal-body">The Transactional Funding Hub community producing consistent deal flow. Q3 milestone: 6 deals/month. Q4 milestone: 15 deals/month. Community as a repeatable acquisition channel.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ Q3 ROCKS ══════════════════ -->
-  <section id="rocks">
-    <div class="sec-label">
-      <span class="sec-tag">07</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Q3 Rocks</h2>
-    <p class="sec-desc">July 1 – September 30, 2026. 3–7 priorities for the quarter. One owner per Rock. 90-day completable outcomes — not ongoing work.</p>
-
-    <div class="draft-banner">
-      <span class="draft-icon">⚡</span>
-      <div><strong>Partially Locked — Paul's rocks confirmed. Justin's rocks and additional items to be finalized in joint session before July 1.</strong></div>
-    </div>
-
-    <div class="rocks-header">
-      <span>Rock</span>
-      <span>Owner</span>
-      <span>Status</span>
-    </div>
-
-    <div class="rocks-list">
-      <div class="rock-item">
-        <div class="rock-name">Skool (Transactional Funding Hub) producing 6+ funded deals/month by Sept 30</div>
-        <div class="rock-owner"><span class="rock-owner-dot"></span>Paul</div>
-        <div class="rock-status rs-pending">Not Started</div>
-      </div>
-      <div class="rock-item">
-        <div class="rock-name">Fund capital raise — $1M+ in new LP commitments closed in Q3</div>
-        <div class="rock-owner"><span class="rock-owner-dot"></span>Paul</div>
-        <div class="rock-status rs-pending">Not Started</div>
-      </div>
-      <div class="rock-item">
-        <div class="rock-name">AI Bookkeeping v1 live — automated categorization + reconciliation operational, Paul out of execution</div>
-        <div class="rock-owner"><span class="rock-owner-dot"></span>Paul</div>
-        <div class="rock-status rs-pending">Not Started</div>
-      </div>
-      <div class="rock-item" style="opacity:0.5;">
-        <div class="rock-name">TBD — to be set with Justin (L10 rhythm, ops rocks, V/TO lock)</div>
-        <div class="rock-owner"><span class="rock-owner-dot"></span>Justin + Paul</div>
-        <div class="rock-status rs-pending">Pending Session</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ ACCOUNTABILITY CHART ══════════════════ -->
-  <section id="chart">
-    <div class="sec-label">
-      <span class="sec-tag">08</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Accountability Chart</h2>
-    <p class="sec-desc">Seats first, people second. One owner per seat. Draft — to be finalized in joint session with Justin.</p>
-
-    <div class="draft-banner">
-      <span class="draft-icon">⚡</span>
-      <div><strong>Draft — Pending Justin session.</strong> Structure is built. Justin's Integrator seat is confirmed. Needs his reaction and final ownership of each sub-function before locking.</div>
-    </div>
-
-    <div class="ac-leadership">
-      <div class="ac-card">
-        <div class="ac-card-head">
-          <span class="ac-card-title">Visionary</span>
-          <span class="ac-card-person">Paul Brown</span>
-        </div>
-        <div class="ac-card-body">
-          <ul class="ac-list">
-            <li>Company vision, culture, and strategic direction</li>
-            <li>Key external relationships (Gator, Sub2, Morby ecosystem)</li>
-            <li>Capital raising relationships &amp; fund GP role</li>
-            <li>Personal brand and community evangelism</li>
-            <li>Systems architecture &amp; AI automation <em style="color:var(--amber);font-size:11.5px;font-style:normal;font-weight:600;">(transitioning out)</em></li>
-          </ul>
-        </div>
-      </div>
-      <div class="ac-card">
-        <div class="ac-card-head">
-          <span class="ac-card-title">Integrator</span>
-          <span class="ac-card-person">Justin Pilakka</span>
-        </div>
-        <div class="ac-card-body">
-          <ul class="ac-list">
-            <li>P&amp;L ownership and financial accountability</li>
-            <li>Team accountability and performance</li>
-            <li>L10 meeting facilitation</li>
-            <li>Rocks and Scorecard oversight</li>
-            <li>Blocker removal — keeps operations moving</li>
-          </ul>
-          <div class="ac-note">At current scale, Integrator = Head of Lending Operations (same seat). Separates as AI absorbs execution. Full-time October 2026 if trajectory holds.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ac-fn-groups">
-
-      <!-- VISIONARY FUNCTIONS -->
-      <div class="ac-fn-group">
-        <div class="ac-fn-group-hdr">↳ <em>Visionary</em> — Paul Brown</div>
-        <div class="ac-fn-cols">
-
-          <div class="ac-fn">
-            <div class="ac-fn-head">
-              <div class="ac-fn-title">Capital Management</div>
-              <div class="ac-fn-owner">Owner: Paul (permanent by design)</div>
-            </div>
-            <div class="ac-fn-body">
-              <div class="ac-sub">
-                <div class="ac-sub-name">Capital Relationships</div>
-                <div class="ac-sub-who">Paul — private individuals, quick-deployment sources</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Fund Coordination</div>
-                <div class="ac-sub-who">Paul — Pinecone / ResGAP Plus LP drawdowns</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Capital Planning</div>
-                <div class="ac-sub-who">Paul + Justin (weekly) — deal flow vs. capital availability</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ac-fn">
-            <div class="ac-fn-head">
-              <div class="ac-fn-title">Acquisitions</div>
-              <div class="ac-fn-owner">Owner: Paul (transitioning) &nbsp;|&nbsp; Angel + bird dogs</div>
-            </div>
-            <div class="ac-fn-body">
-              <div class="ac-sub">
-                <div class="ac-sub-name">Cold Outreach</div>
-                <div class="ac-sub-who">Paul + Justin + bird dogs</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Social Media</div>
-                <div class="ac-sub-who">Paul creates · Angel distributes · bird dogs replicate</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">In-Person &amp; Events</div>
-                <div class="ac-sub-who">Paul + Justin · dual-purpose: deals + capital leads</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Bird Dog / Orbit Community</div>
-                <div class="ac-sub-who">Paul — force multiplier across all channels</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- INTEGRATOR FUNCTIONS -->
-      <div class="ac-fn-group">
-        <div class="ac-fn-group-hdr">↳ <em>Integrator</em> — Justin Pilakka</div>
-        <div class="ac-fn-cols">
-
-          <div class="ac-fn">
-            <div class="ac-fn-head">
-              <div class="ac-fn-title">Lending Operations</div>
-              <div class="ac-fn-owner">Owner: Justin &nbsp;|&nbsp; Staff: Manoella, Alana</div>
-            </div>
-            <div class="ac-fn-body">
-              <div class="ac-sub">
-                <div class="ac-sub-name">Deal Communication</div>
-                <div class="ac-sub-who">Justin + Paul + Alana</div>
-                <div class="ac-sub-flag">⟳ Alana taking over (60–90 days)</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Deal Processing</div>
-                <div class="ac-sub-who">Manoella — in-system entry, documentation, validation</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Wire Authorization</div>
-                <div class="ac-sub-who">Justin + Paul ONLY</div>
-                <div class="ac-sub-lock">🔒 Permanent — never delegated</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Collections &amp; Recovery</div>
-                <div class="ac-sub-who">Manoella + Alana</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ac-fn">
-            <div class="ac-fn-head">
-              <div class="ac-fn-title">Back Office &amp; Systems</div>
-              <div class="ac-fn-owner">Owner: Paul (transitioning) &nbsp;|&nbsp; Roz + Christina</div>
-            </div>
-            <div class="ac-fn-body">
-              <div class="ac-sub">
-                <div class="ac-sub-name">Bookkeeping &amp; Accounting</div>
-                <div class="ac-sub-who">AI system (building) + Christina</div>
-                <div class="ac-sub-flag">⟳ Exit: AI system complete Q3</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">Tax &amp; CPA / Legal</div>
-                <div class="ac-sub-who">Outsourced</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">IT &amp; Systems</div>
-                <div class="ac-sub-who">Roz (contractor)</div>
-              </div>
-              <div class="ac-sub">
-                <div class="ac-sub-name">AI &amp; Automation Dev</div>
-                <div class="ac-sub-who">Paul — future hire needed</div>
-                <div class="ac-sub-flag">⟳ Distinct from IT maintenance</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ ISSUES LIST ══════════════════ -->
-  <section id="issues">
-    <div class="sec-label">
-      <span class="sec-tag">09</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Issues List</h2>
-    <p class="sec-desc">Every problem, obstacle, idea, and concern — captured, not solved. These get addressed in L10 IDS (Identify → Discuss → Solve). Don't solve them here. Just make sure nothing is missing.</p>
-
-    <div class="issues-list">
-      <div class="issue p-high">
-        <div class="issue-n">1</div>
-        <div class="issue-content">
-          <div class="issue-title">Paul is in too many operational seats</div>
-          <div class="issue-body">Lending Ops, Back Office, AI Development, and Acquisitions all have Paul filling gaps. The business can't scale if the Visionary is running operations.</div>
-          <div class="issue-path">Exits: Alana → Deal Communication (60–90 days) · AI system → Bookkeeping (Q3) · Christina → Back Office admin · Future hire → AI/Automation Dev</div>
-        </div>
-      </div>
-      <div class="issue p-high">
-        <div class="issue-n">2</div>
-        <div class="issue-content">
-          <div class="issue-title">AI &amp; Automation Development has no owner or exit path</div>
-          <div class="issue-body">Paul is building critical infrastructure but this function has no formal accountability, no written plan, and no handoff date.</div>
-          <div class="issue-path">Proposed Q3 Rock: "Build and document AI/automation stack, transition ownership by September 30."</div>
-        </div>
-      </div>
-      <div class="issue p-high">
-        <div class="issue-n">3</div>
-        <div class="issue-content">
-          <div class="issue-title">No Scorecard — flying blind on leading indicators</div>
-          <div class="issue-body">No weekly metrics tracked. No visibility into deal pipeline health, borrower activity, or capital velocity. Can't run L10s effectively without it.</div>
-          <div class="issue-path">Q3 Rock: Scorecard defined, 10+ metrics live, reviewed weekly in L10.</div>
-        </div>
-      </div>
-      <div class="issue p-med">
-        <div class="issue-n">4</div>
-        <div class="issue-content">
-          <div class="issue-title">Justin's W2 transition clock is running</div>
-          <div class="issue-body">Justin needs 6 consecutive months of &gt;$20K net profit before going full-time. Clock started April 2026. Earliest full-time = October 2026 if trajectory holds.</div>
-          <div class="issue-path">Revenue trajectory is strong. Rocks must respect 8–12 hr/week capacity until October. Need coverage protocol for when Justin is unavailable.</div>
-        </div>
-      </div>
-      <div class="issue p-med">
-        <div class="issue-n">5</div>
-        <div class="issue-content">
-          <div class="issue-title">Alana onboarding — Deal Communication transition plan missing</div>
-          <div class="issue-body">60–90 day transition needs written deal scripts, process documentation, shadowing protocol, and explicit completion criteria.</div>
-          <div class="issue-path">Owner: Justin. Needs an onboarding plan before transition starts.</div>
-        </div>
-      </div>
-      <div class="issue p-med">
-        <div class="issue-n">6</div>
-        <div class="issue-content">
-          <div class="issue-title">No documented borrower intake or qualification process</div>
-          <div class="issue-body">Each deal feels different because there's no written standard: what qualifies, what the first conversation looks like, what the timeline expectation is.</div>
-          <div class="issue-path">Needs to be documented before Alana takes over Deal Communication. Otherwise she's winging it.</div>
-        </div>
-      </div>
-      <div class="issue p-med">
-        <div class="issue-n">7</div>
-        <div class="issue-content">
-          <div class="issue-title">Two separate marketing stories needed — neither is written</div>
-          <div class="issue-body">Borrowers and fund investors need distinct pitches. The Three Uniques and Guarantee are drafted, but no deployed, tested messaging exists for either audience.</div>
-          <div class="issue-path">Marketing Strategy is drafted (Section 04). Now needs to be executed and tested.</div>
-        </div>
-      </div>
-      <div class="issue p-low">
-        <div class="issue-n">8</div>
-        <div class="issue-content">
-          <div class="issue-title">Fund Accountability Chart — separate document needed</div>
-          <div class="issue-body">Pinecone Capital / ResGAP Plus LP is SEC-regulated and needs its own 3-seat chart distinct from the RQF operating chart.</div>
-          <div class="issue-path">3 seats: Capital Raising · Fund Management · Investment Committee (Justin must be second member for compliance).</div>
-        </div>
-      </div>
-      <div class="issue p-low">
-        <div class="issue-n">9</div>
-        <div class="issue-content">
-          <div class="issue-title">Bird dog / Orbit community — no structured program</div>
-          <div class="issue-body">No training materials, no activation plan, no metrics. Paul is the glue holding this together informally. Force multiplier potential is untapped.</div>
-          <div class="issue-path">Could 2x deal flow. Needs a system and someone to run it.</div>
-        </div>
-      </div>
-      <div class="issue p-low">
-        <div class="issue-n">10</div>
-        <div class="issue-content">
-          <div class="issue-title">"Extra Mile" Core Value label is still a working label</div>
-          <div class="issue-body">Needs final word before it goes on offer letters, onboarding materials, or the office wall. "Go-Giver" resonates but is overused. Good Samaritan and Sam Gamgee were close references.</div>
-          <div class="issue-path">Low urgency but needs to close before the V/TO is fully locked.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ SCORECARD ══════════════════ -->
-  <section id="scorecard">
-    <div class="sec-label">
-      <span class="sec-tag">10</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Scorecard</h2>
-    <p class="sec-desc">13 weekly leading indicators with Red/Green targets — reviewed in the first 5 minutes of every L10. Live data pulled from the RQF scorecard sheet each time this page loads.</p>
-
-    <div class="sc-embed" id="sc-embed">
-      <div class="sc-live-header">
-        <div class="sc-live-left">
-          <span class="sc-live-dot"></span>
-          <span class="sc-week-label" id="sc-week">Loading…</span>
-        </div>
-        <div class="sc-live-right">
-          <span class="sc-tally" id="sc-tally"></span>
-          <a href="https://pmartbrown.github.io/rqf-eos/RQF_Scorecard.html" target="_blank" class="sc-full-link">Full scorecard ↗</a>
-        </div>
-      </div>
-
-      <div class="sc-loading" id="sc-loading">Loading scorecard data…</div>
-
-      <div id="sc-content" style="display:none">
-        <div class="sc-table-wrap">
-          <table class="sc-table">
-            <thead>
-              <tr>
-                <th>Metric</th>
-                <th>Owner</th>
-                <th>Target</th>
-                <th>This Week</th>
-                <th>4-Wk Avg</th>
-              </tr>
-            </thead>
-            <tbody id="sc-tbody"></tbody>
-          </table>
-        </div>
-        <div class="sc-tape-section">
-          <div class="sc-tape-label">16-Week Trend</div>
-          <div class="sc-tape-wrap">
-            <table class="sc-tape">
-              <thead id="sc-tape-head"></thead>
-              <tbody id="sc-tape-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="div"></div>
-
-  <!-- ══════════════════ PARTNER DISCUSSION TOPICS ══════════════════ -->
-  <section id="discussion">
-    <div class="sec-label">
-      <span class="sec-tag">11</span>
-      <div class="sec-line"></div>
-    </div>
-    <h2>Partner Discussion Topics</h2>
-    <p class="sec-desc">Running list of items Paul and Justin need to talk through together — partner-level decisions, policies, and alignment items that aren't L10 issues. Items stay here until decided; resolutions get archived with the date and outcome.</p>
-
-    <div class="issues-list">
-      <div class="issue p-high">
-        <div class="issue-n">1</div>
-        <div class="issue-content">
-          <div class="issue-title">Approval processes &amp; dual sign-off authority</div>
-          <div class="issue-body">Where do we need formal approval policies, and what requires one signer vs. both partners? Large wire transfers (dollar threshold for dual sign-off), process deviations (non-standard wire destinations, custom contracts, off-template structures), new counterparty accounts, contract redlines, new borrower types or deal structures, and recurring vendor commitments all need a clear rule.</div>
-          <div class="issue-path">Added 2026-06-03 · Outcome needed: a short written policy mapping action → required approvers with $ thresholds. Goes into Core Processes once decided.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<main class="wrap">
+  <h2>Current week</h2>
+  <div class="card">
+    <table class="cur" id="current">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Metric</th>
+          <th>Owner</th>
+          <th>Weekly goal</th>
+          <th class="c">This week</th>
+          <th class="c">Status</th>
+        </tr>
+      </thead>
+      <tbody id="curBody"></tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><span class="pill green">Green</span> met goal</span>
+    <span><span class="pill red">Red</span> missed goal</span>
+    <span><span class="pill pending">Pending</span> no live data yet</span>
+  </div>
+
+  <h2>Last 13 weeks</h2>
+  <div class="card scroll">
+    <table class="hist" id="history">
+      <thead id="histHead"></thead>
+      <tbody id="histBody"></tbody>
+    </table>
+  </div>
 </main>
 
 <footer>
-  <div class="ft-title">Real Quick Funds — EOS Foundation</div>
-  <p>Session date: May 25, 2026 &nbsp;·&nbsp; Visionary: Paul Brown &nbsp;·&nbsp; Integrator: Justin Pilakka</p>
-  <p>V/TO: Core Values ✓ &nbsp;·&nbsp; Core Focus ✓ &nbsp;·&nbsp; Sections 3–8 drafted &nbsp;·&nbsp; Accountability Chart (draft) &nbsp;·&nbsp; Scorecard ✓ Live</p>
-  <p style="margin-top:10px;opacity:.45;font-style:italic;font-size:11.5px;">Working draft — nothing is final until both Paul and Justin have reviewed and agreed.</p>
+  <p>Rule: every metric has one owner, one weekly number, and one green/red threshold, reviewed in the weekly L10.</p>
+  <p>Metrics marked “Set at kickoff” had no Q1 goal locked at the offsite. Quarterly goals are tracked as running totals through Mar 31, 2027.</p>
 </footer>
 
 <script>
-// ── RQF EOS Embedded Scorecard ──────────────────────────────────────────────
-(function() {
-  const SC_SHEET_ID = '11XBlQalEVWXyMvP307OquGbqSav7hjDaN9yDRYlUiFs';
+  // Q1 2027 scorecard metrics, in display order.
+  // group: section heading. goal: weekly goal text. note: extra goal detail.
+  var METRICS = [
+    { group: "Rock-linked leading indicators" },
+    { name: "New + reactivated S/A/B contacts", detail: "2nd or later conversation only · Production rock leading measure · Claire tags tiers", owner: "Paul", goal: "25 / week", note: "starting target, recalibrate end of Jan" },
+    { name: "Locked-up capital recovered", detail: "Debt >30 days overdue · Rock: Recover Locked-Up Debt", owner: "Justin (Keefer assists)", goal: "$300k in Q1", note: "of ~$765k pool" },
+    { name: "Active debtors with a next action", detail: "Rock: Recover Locked-Up Debt", owner: "Justin (Keefer assists)", goal: "Set at kickoff", unset: true },
+    { name: "LP investor calls held", detail: "Rock: Lower Cost of Capital", owner: "Paul", goal: "Set at kickoff", note: "Q1 actions: 3+ events, 100 contacts", unset: true },
+    { name: "New LP dollars wired", detail: "Rez Gap Plus, LP · Rock: Lower Cost of Capital", owner: "Paul", goal: "$1.0M by Mar 31" },
+    { name: "Weekly team trainings held", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "1 / week", note: "12 in Q1" },
+    { name: "Role-clarity documents delivered", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "Every team member by Mar 31" },
+    { name: "Team members who can state the values", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "Everyone by Mar 31" },
 
-  const SC_METRICS = [
-    { name:'Deal Submissions',       abbrev:'Sub',  owner:'Justin', target:10,    dir:'up',  fmt:'number'   },
-    { name:'Deals Approved',         abbrev:'Appr', owner:'Justin', target:7,     dir:'up',  fmt:'number'   },
-    { name:'Deals Declined',         abbrev:'Dec',  owner:'Justin', target:null,  dir:null,  fmt:'number'   },
-    { name:'Deals Funded',           abbrev:'Fund', owner:'Justin', target:6,     dir:'up',  fmt:'number'   },
-    { name:'HML/DSCR Referrals',    abbrev:'Ref',  owner:'Justin', target:2,     dir:'up',  fmt:'number'   },
-    { name:'Revenue Collected',      abbrev:'Rev',  owner:'Justin', target:12000, dir:'up',  fmt:'currency' },
-    { name:'Capital Available',      abbrev:'Cap$', owner:'Paul',   target:null,  dir:null,  fmt:'currency' },
-    { name:'Capital Deployed %',     abbrev:'Cap%', owner:'Paul',   target:70,    dir:'up',  fmt:'percent'  },
-    { name:'New Borrower Convos',    abbrev:'Conv', owner:'Paul',   target:3,     dir:'up',  fmt:'number'   },
-    { name:'Repeat Borrower Deals',  abbrev:'Rpt',  owner:'Justin', target:2,     dir:'up',  fmt:'number'   },
-    { name:'Capital Deployed',       abbrev:'CapD', owner:'Justin', target:200000,dir:'up',  fmt:'currency' },
-    { name:'Community Posts',        abbrev:'Com',  owner:'Paul',   target:3,     dir:'up',  fmt:'number'   },
-    { name:'Social Posts',           abbrev:'Soc',  owner:'Paul',   target:5,     dir:'up',  fmt:'number'   },
+    { group: "Production and funding" },
+    { name: "Gross production", detail: "Rock: New Business / Production (lagging measure)", owner: "Paul", goal: "$195k in Q1" },
+    { name: "Transactional deals received", detail: "EMD, Double Close, Stack, Echo", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
+    { name: "Transactional deals approved", detail: "", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
+    { name: "Transactional deals funded", detail: "VOFs counted separately", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
+    { name: "VOF deals funded", detail: "Verification of funds", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
+    { name: "First-time vs. repeat borrowers: deals received", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
+    { name: "First-time vs. repeat borrowers: deals funded", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
+    { name: "First-time vs. repeat borrower ratio", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
+    { name: "Primary lending deals received", detail: "DSCR & Hard Money, tracked separately", owner: "Justin / Team", goal: "Set at kickoff", unset: true },
+    { name: "Primary lending loans funded", detail: "DSCR & Hard Money, tracked separately", owner: "Justin / Team", goal: "Set at kickoff", unset: true },
+    { name: "Capital deployed", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
+    { name: "Capital utilization vs. cash float", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
+
+    { group: "Revenue and growth" },
+    { name: "Total cash revenue collected", detail: "RQF + BPA + Primary", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
+    { name: "Referral payouts", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
+    { name: "RQF social media posts", detail: "Same post on several platforms counts once", owner: "Team / Auto", goal: "Set at kickoff", unset: true },
+    { name: "Funding Hub posts", detail: "", owner: "Team / Auto", goal: "Set at kickoff", unset: true },
+    { name: "Funding Hub Free/VIP members added", detail: "", owner: "Paul / Justin", goal: "Set at kickoff", unset: true },
+    { name: "Active TC / partner deals received", detail: "", owner: "Paul / Justin", goal: "Set at kickoff", unset: true }
   ];
 
-  const scFmt = (v, f) => {
-    if (v === null || v === undefined || isNaN(v)) return '—';
-    if (f === 'currency') return v >= 1e6 ? '$'+(v/1e6).toFixed(1)+'M' : v >= 1e3 ? '$'+(v/1e3).toFixed(0)+'K' : '$'+v.toFixed(0);
-    if (f === 'percent')  return v.toFixed(0)+'%';
-    return Number.isInteger(v) ? String(v) : v.toFixed(1);
-  };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  const scColor = (v, m) => {
-    if (v === null || !m.dir || m.target === null) return 'neutral';
-    return (m.dir === 'up' ? v >= m.target : v <= m.target) ? 'green' : 'red';
-  };
+  // Weeks start Monday, in Mountain Time.
+  function mondayOf(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dow = (x.getDay() + 6) % 7;
+    x.setDate(x.getDate() - dow);
+    return x;
+  }
+  function denverToday() {
+    var s = new Date().toLocaleString("en-US", { timeZone: "America/Denver" });
+    return new Date(s);
+  }
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate(); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
-  // Excludes current week (rows[0]) — current week is partial and would skew averages.
-  const scAvg = (rows, idx, n) => {
-    const vals = rows.slice(1, n + 1).map(r => r.v[idx]).filter(v => v !== null);
-    return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
-  };
+  var cur = mondayOf(denverToday());
+  var curEnd = addDays(cur, 6);
+  document.getElementById("curWeek").textContent = fmt(cur) + " – " + fmt(curEnd) + ", " + curEnd.getFullYear();
 
-  const scFmtDate = str => {
-    const d = new Date(str + 'T12:00:00');
-    return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
-  };
-
-  const scTargetLabel = m => {
-    if (m.target === null) return '—';
-    const p = m.dir === 'up' ? '≥' : m.dir === 'down' ? '≤' : '';
-    return p + scFmt(m.target, m.fmt);
-  };
-
-  function scParseCSV(text) {
-    const lines = text.trim().split(/\r?\n/);
-    const rows = [];
-    for (let i = 1; i < lines.length; i++) {
-      const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g,'').trim());
-      if (!cols[0]) continue;
-      const v = cols.slice(1, 14).map(c => {
-        const s = c.replace(/[$,%]/g,'').trim();
-        return s === '' || s === '-' ? null : parseFloat(s);
-      });
-      rows.push({ weekOf: cols[0], v });
+  var n = 0, curHtml = "", histHtml = "";
+  METRICS.forEach(function (m) {
+    if (m.group) {
+      curHtml += '<tr class="group"><td colspan="6">' + esc(m.group) + '</td></tr>';
+      histHtml += '<tr class="group"><td class="metric">' + esc(m.group) + '</td><td colspan="13"></td></tr>';
+      return;
     }
-    rows.sort((a,b) => new Date(b.weekOf) - new Date(a.weekOf));
-    return rows;
-  }
+    n++;
+    var goal = '<span class="goal' + (m.unset ? ' unset' : '') + '">' + esc(m.goal) + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</span>';
+    curHtml += '<tr>' +
+      '<td class="num">' + n + '</td>' +
+      '<td class="metric">' + esc(m.name) + (m.detail ? '<span class="detail">' + esc(m.detail) + '</span>' : '') + '</td>' +
+      '<td class="owner">' + esc(m.owner) + '</td>' +
+      '<td>' + goal + '</td>' +
+      '<td class="c value"><span class="val">Pending live data</span></td>' +
+      '<td class="c status"><span class="pill pending">Pending</span></td>' +
+      '</tr>';
+    var cells = "";
+    for (var i = 0; i < 13; i++) cells += '<td class="h">–</td>';
+    histHtml += '<tr><td class="metric">' + n + '. ' + esc(m.name) + '</td>' + cells + '</tr>';
+  });
+  document.getElementById("curBody").innerHTML = curHtml;
 
-  function scRender(rows) {
-    if (!rows.length) return;
-    const displayRow = rows.find(r => r.v.some(v=>v!==null)) || rows[0];
-
-    document.getElementById('sc-week').textContent = 'Week of ' + scFmtDate(rows[0].weekOf);
-
-    const greenCount = SC_METRICS.filter((m,i) => displayRow.v[i] !== null && scColor(displayRow.v[i],m) === 'green').length;
-    const redCount   = SC_METRICS.filter((m,i) => displayRow.v[i] !== null && scColor(displayRow.v[i],m) === 'red').length;
-    document.getElementById('sc-tally').textContent = greenCount + ' green · ' + redCount + ' red';
-
-    // Summary table
-    const tbody = document.getElementById('sc-tbody');
-    tbody.innerHTML = '';
-    SC_METRICS.forEach((m, i) => {
-      const cur = displayRow.v[i];
-      const a4  = scAvg(rows, i, 4);
-      const cc  = scColor(cur, m);
-      const ac  = scColor(a4, m);
-      const curCls = cc === 'green' ? 'sc-val-green' : cc === 'red' ? 'sc-val-red' : 'sc-val-neutral';
-      const avgCls = ac === 'green' ? 'sc-avg-green' : ac === 'red' ? 'sc-avg-red' : '';
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td><span class="sc-metric-name">${m.name}</span></td>
-        <td><span class="sc-owner">${m.owner}</span></td>
-        <td class="sc-target">${scTargetLabel(m)}</td>
-        <td class="${curCls}">${scFmt(cur, m.fmt)}</td>
-        <td class="${avgCls}">${scFmt(a4, m.fmt)}</td>`;
-      tbody.appendChild(tr);
-    });
-
-    // Tape header
-    document.getElementById('sc-tape-head').innerHTML =
-      '<tr><th>Week</th>' + SC_METRICS.map(m=>`<th title="${m.name}">${m.abbrev}</th>`).join('') + '</tr>';
-
-    // Tape body (current + up to 15 prior weeks)
-    const tb = document.getElementById('sc-tape-body');
-    tb.innerHTML = '';
-    rows.slice(0, 17).forEach((row, idx) => {
-      const tr = document.createElement('tr');
-      if (idx === 0) tr.classList.add('sc-cur-row');
-      const weekStr = scFmtDate(row.weekOf) + (idx === 0 ? ' ★' : '');
-      const cells = SC_METRICS.map((m,i) => {
-        const v = row.v[i];
-        if (v === null) return '<td class="sc-t-na">—</td>';
-        const c = scColor(v, m);
-        return `<td class="${c==='green'?'sc-t-green':c==='red'?'sc-t-red':''}">${scFmt(v,m.fmt)}</td>`;
-      }).join('');
-      tr.innerHTML = `<td>${weekStr}</td>${cells}`;
-      tb.appendChild(tr);
-    });
-
-    // Averages
-    const avg4Row = document.createElement('tr');
-    avg4Row.className = 'sc-avg-row';
-    avg4Row.innerHTML = '<td>4-Wk Avg</td>' +
-      SC_METRICS.map((_,i) => {
-        const a = scAvg(rows,i,4);
-        const c = scColor(a, SC_METRICS[i]);
-        return `<td class="${c==='green'?'sc-t-green':c==='red'?'sc-t-red':''}">${scFmt(a,SC_METRICS[i].fmt)}</td>`;
-      }).join('');
-    tb.appendChild(avg4Row);
-
-    document.getElementById('sc-loading').style.display = 'none';
-    document.getElementById('sc-content').style.display = 'block';
-  }
-
-  async function scLoad() {
-    const url = `https://docs.google.com/spreadsheets/d/${SC_SHEET_ID}/gviz/tq?tqx=out:csv&gid=0`;
-    try {
-      const r = await fetch(url);
-      const t = await r.text();
-      scRender(scParseCSV(t));
-    } catch(e) {
-      document.getElementById('sc-loading').textContent = 'Unable to load scorecard data. Open the full scorecard to view.';
-      console.error('Scorecard load error:', e);
-    }
-  }
-
-  scLoad();
-})();
+  var head = '<tr><th class="metric">Metric</th>';
+  for (var w = 13; w >= 1; w--) head += '<th class="h">' + fmt(addDays(cur, -7 * w)) + '</th>';
+  head += '</tr>';
+  document.getElementById("histHead").innerHTML = head;
+  document.getElementById("histBody").innerHTML = histHtml;
 </script>
 </body>
 </html>
