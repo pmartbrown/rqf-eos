@@ -98,6 +98,31 @@
   .spark-axis .current{font-weight:600;color:var(--text-2)}
   .untracked{display:inline-block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:5px;vertical-align:middle}
   .summary{font-size:14px;color:var(--text-2);margin-top:2px}
+
+  #monthly{grid-template-columns:1fr}
+  #monthly .tile{grid-column:auto}
+  @media (min-width:760px){#monthly{grid-template-columns:repeat(3,minmax(0,1fr))}#monthly .tile{grid-column:auto}}
+  #monthly .spark{height:86px;padding-top:18px}
+  #monthly .name small{color:var(--muted)}
+  .spark i.neutral b{background:#607590}
+  .spark i.neutral.now b{background:repeating-linear-gradient(135deg,#91a1b5 0 2px,#e1e7ef 2px 4px);box-shadow:inset 0 1px 0 #607590}
+  .spark i.neutral.now.negative b{box-shadow:inset 0 -1px 0 #607590}
+  .zero-line{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--border-mid);pointer-events:none}
+  .zero-line span{position:absolute;left:100%;top:0;transform:translateY(-50%);padding-left:3px;font-size:9.5px;color:var(--muted)}
+  .plot.signed{border-bottom:0}
+  .bar-value{position:absolute;left:-4px;right:-4px;text-align:center;font-size:10px;line-height:12px;color:var(--text-2);font-style:normal;white-space:nowrap;z-index:3}
+  .monthly-goals{display:flex;gap:5px;padding-right:25px;margin-top:2px}
+  .monthly-goals span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+  .monthly-detail{font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:8px}
+  .month-labels .current{color:var(--text-2)}
+  .gpa-list{list-style:none;margin-top:8px}
+  .gpa-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:13px;color:var(--text-2)}
+  .gpa-list li:last-child{padding-bottom:0}
+  .gpa-item{display:flex;align-items:flex-start;gap:8px;min-width:0}
+  .check{width:12px;height:12px;flex:none;border:1.5px solid var(--faint);border-radius:3px;margin-top:3px}
+  .gpa-count{max-width:50%;flex:none;text-align:right;font-size:12px;font-weight:600;color:var(--text-2);max-width:43%}
+  .gpa-count.missing{font-weight:400;color:var(--muted)}
+  @media (min-width:760px){.gpa{grid-column:1 / -1}.gpa-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 </style>
 </head>
 <body>
@@ -118,7 +143,7 @@
 
   <section aria-labelledby="monthlyHead">
     <h2 id="monthlyHead">Monthly <span id="curMonth">This month vs goal · last 6 months</span></h2>
-    <div class="chart-legend"><span><i class="key actual"></i>Bars = monthly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current month</span></div>
+    <div class="chart-legend"><span><i class="key actual"></i>Bars = monthly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current partial month</span><span>Gray = no goal set</span></div>
     <div class="tiles" id="monthly"></div>
   </section>
 
@@ -133,7 +158,7 @@
     <span><i class="dot pending"></i>Not tracked yet or not started</span>
   </div>
 </main>
-<footer class="wrap">Data from the Strety scorecard sync on Dec 31, 2026, 9:15 PM MT. Goals are the current Strety goals plus the 2027 offsite Q1 goals.</footer>
+<footer class="wrap">Weekly data from the Strety scorecard sync on Dec 31, 2026, 9:15 PM MT. Monthly data from Switchbooks for RQF and BPA, pulled Dec 31, 2026, 11:55 PM MT, through Dec 31; posted entries only. December is not closed. Below each monthly revenue and funded-deal month is that month's goal; — means no goal was recorded.</footer>
 <script>
 
   var WEEKLY = [
@@ -149,8 +174,11 @@
     { name: "Capital Deployed", goal: "\u2265 $500,000", target: 500000, values: [63000,45000,1097356.59,912413.99,127000,892000,1874976.77,1084543.92,1784916.15,90113.06,1451721.38,234586.33,2010466.63], currency: true },
     { name: "Gross Revenue Collected", goal: "\u2265 $10,000", target: 10000, values: [3389.32,7416.83,8560.76,24679.01,27542.25,13706.26,20216.64,5644.69,47213.44,9081.34,22124.75,8423.28,310.33], currency: true }
   ];
+  var REVENUE_GOALS = {"2026-12": 50000, "2027-01": 45000, "2027-02": 70000, "2027-03": 80000, "2027-04": 105000, "2027-05": 100000, "2027-06": 80000, "2027-07": 115000, "2027-08": 115000, "2027-09": 160000, "2027-10": 110000, "2027-11": 140000, "2027-12": 140000};
   var MONTHLY = [
-    { name: "Total Capital Funded", goal: "\u2265 $2,000,000", target: 2000000, values: [null,null,null,null,4678520.69,4871803.55], currency: true }
+    {"kind": "monthly", "name": "Gross Revenue", "goal": "$50,000", "note": "RQF + BPA \u00b7 cash basis", "target": 50000, "targets": [null, null, null, null, null, 50000], "values": [65102.24, 64404.37, 115720.15, 44744.49, 79101.69, 75161.29], "currency": true, "goalLabel": "December goal \u2265 $50,000", "detail": "January 2027 goal: \u2265 $45,000"},
+    {"kind": "monthly", "name": "Net Income", "goal": null, "note": "RQF + BPA \u00b7 cash basis", "target": null, "targets": [null, null, null, null, null, null], "values": [15831.69, 8955.47, 59195.36, -10094.74, 23867.1, -8930.68], "currency": true, "goalLabel": "Goal: set at kickoff", "detail": ""},
+    {"kind": "monthly", "name": "Funded Deals", "goal": "8", "note": "VoF + non-VoF", "target": 8, "targets": [null, null, null, null, null, 8], "values": [19, 16, 20, 15, 18, 26], "goalLabel": "December goal \u2265 8 \u00b7 revenue goal \u00f7 $7k avg deal", "detail": "December: 21 non-VoF \u00b7 5 VoF<br>January 2027 goal: \u2265 7", "split": [[11, 8], [11, 5], [17, 3], [9, 6], [14, 4], [21, 5]]}
   ];
   var Q1 = [
     { name: "Gross Production", goal: "$195k", note: "Q1 goal", value: 0 },
@@ -201,10 +229,48 @@
   var met=tracked.filter(function(m){return status(m.values[12],m)==="green";}).length;
   document.querySelector("header.wrap").insertAdjacentHTML("beforeend",'<div class="summary">'+met+' of '+tracked.length+' tracked weekly goals met so far</div>');
 
-  var monthLabels="", months=[];
-  for(var k=5;k>=0;k--){var md=new Date(2026,11-k,1);months.push(MON[md.getMonth()]);monthLabels+='<span'+(k===0?' class="current" style="font-weight:600"':'')+'>'+(k===0?'this mo':MON[md.getMonth()])+'</span>';}
-  document.getElementById("curMonth").textContent="December 2026 · last 6 months";
-  document.getElementById("monthly").innerHTML=MONTHLY.map(function(m){return tile(m,6,"Last 6 months",months,'<div class="month-labels">'+monthLabels+'</div>');}).join("");
+  var months=[];
+  for(var k=5;k>=0;k--){months.push(MON[new Date(2026,11-k,1).getMonth()]);}
+  function shortMoney(v){
+    var sign=v<0?"-":"", n=Math.abs(v);
+    return sign+"$"+(n/1000).toFixed(1)+"k";
+  }
+  function shortGoal(v,m){return m.currency?"$"+(v/1000)+"k":String(v);}
+  function monthlyTile(m){
+    var vals=m.values,v=vals[5];
+    var goals=m.targets;
+    var all=[0].concat(vals.filter(function(x){return x!=null;}),goals.filter(function(x){return x!=null;}));
+    var hi=Math.max.apply(null,all),lo=Math.min.apply(null,all),range=hi-lo||1;
+    function pos(x){return (x-lo)/range*100;}
+    function col(x,i){if(x==null)return "pending";if(goals[i]==null)return "neutral";return x>=goals[i]?"green":"red";}
+    var st=col(v,5),bars="",labels="",goalRow="";
+    vals.forEach(function(x,i){
+      var g=goals[i],s=col(x,i);
+      var current=i===5;
+      labels+='<span'+(current?' class="current" style="font-weight:600"':'')+'>'+months[i]+(current?'<br>this mo':'')+'</span>';
+      goalRow+='<span title="'+esc(months[i]+" goal: "+(g==null?"none set":exact(g,m)))+'">'+(g==null?'—':shortGoal(g,m))+'</span>';
+      if(x==null){bars+='<i class="empty"><b></b></i>';return;}
+      var bottom=x<0?pos(x):pos(0),height=Math.abs(x)/range*100;
+      var detail=m.split?' · '+m.split[i][0]+' non-VoF, '+m.split[i][1]+' VoF':'';
+      var title=months[i]+' 2026: '+exact(x,m)+detail+' ('+(g==null?'no goal set':statusText(s))+')';
+      bars+='<i class="'+s+(current?' now':'')+(x<0?' negative':'')+'" title="'+esc(title)+'" data-value="'+x+'"><b style="bottom:'+bottom+'%;height:'+height+'%"></b>';
+      if(g!=null)bars+='<div class="goal-line monthly-goal" style="bottom:'+pos(g)+'%;left:-2px;right:'+(current?'0':'-3px')+'" data-goal="'+g+'" title="'+esc(months[i]+' goal '+exact(g,m))+'">'+(current?'<span>goal</span>':'')+'</div>';
+      bars+='</i>';
+    });
+    var dots=st==='neutral'?'pending':st;
+    var aria=st==='neutral'?'No goal set':statusText(st);
+    var split=m.split?'<span class="untracked"></span>':'';
+    var desc=vals.map(function(x,i){return months[i]+' 2026: '+(x==null?'no data':exact(x,m))+(goals[i]==null?'':', goal '+exact(goals[i],m));}).join('; ');
+    return '<div class="tile"><div class="top"><div class="name">'+esc(m.name)+'<small>'+esc(m.note)+'</small></div><i class="dot '+dots+'" title="'+esc(aria)+'" role="img" aria-label="'+esc(aria)+'"></i></div>'+
+      '<div class="val '+st+'" title="'+esc(exact(v,m))+'">'+(m.currency?money(v):String(v))+'</div>'+
+      '<div class="goal">'+esc(m.goalLabel)+'</div>'+
+      '<div class="spark" role="img" aria-label="'+esc(m.name+": "+desc)+'"><div class="plot'+(lo<0?' signed':'')+'">'+bars+(lo<0?'<div class="zero-line" style="bottom:'+pos(0)+'%"><span>0</span></div>':'')+'</div></div>'+
+      '<div class="month-labels">'+labels+'</div>'+
+      (m.target!=null?'<div class="monthly-goals" aria-label="Monthly goals">'+goalRow+'</div>':'')+
+      '<div class="monthly-detail">'+m.detail+'</div></div>';
+  }
+  document.getElementById("curMonth").textContent="December 2026 · through Dec 31";
+  document.getElementById("monthly").innerHTML=MONTHLY.map(monthlyTile).join("");
 
   document.getElementById("q1").innerHTML=Q1.map(function(m){
     var zero=m.value!=null;
@@ -212,6 +278,15 @@
       '<div class="row"><div class="val '+(zero?'':'missing')+'">'+(zero?'$0':'—')+(m.untracked?'<span class="untracked">not tracked yet</span>':'<span class="untracked">Starts Jan 1, 2027</span>')+'</div><div class="goal">Goal <strong>'+esc(m.goal)+'</strong></div></div>'+
       '<div class="track"><div class="fill"></div></div></div>';
   }).join("");
+
+
+  document.getElementById("q1").insertAdjacentHTML("beforeend",
+    '<div class="qcard gpa"><div class="top"><div class="name">Raise the Team GPA<small>Owner: Justin · Q1 rock · due Mar 31</small></div><i class="dot pending" title="Q1 starts Jan 1, 2027" role="img" aria-label="Q1 starts Jan 1, 2027"></i></div>'+
+    '<ul class="gpa-list">'+
+    '<li><span class="gpa-item"><i class="check"></i>Role and expectations document delivered to every team member</span><span class="gpa-count missing">not tracked yet</span></li>'+
+    '<li><span class="gpa-item"><i class="check"></i>12 weekly trainings held</span><span class="gpa-count">0 of 12</span></li>'+
+    '<li><span class="gpa-item"><i class="check"></i>Everyone can state the company values</span><span class="gpa-count">0 of team<br><span style="font-weight:400;color:var(--muted)">team size not tracked yet</span></span></li>'+
+    '</ul></div>');
 
 </script>
 </body>
