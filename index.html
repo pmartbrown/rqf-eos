@@ -93,7 +93,11 @@
   .key.goalkey{width:15px;height:0;border-top:1px dashed var(--muted)}
   .key.partial{background:repeating-linear-gradient(135deg,#75c3a7 0 2px,#d4f0e6 2px 4px);box-shadow:inset 0 1px 0 var(--green)}
   section h2{margin-bottom:3px}
-  .spark-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px;padding-right:25px}
+  .spark-axis{display:flex;gap:3px;font-size:10.5px;color:var(--muted);margin-top:3px;padding-right:25px}
+  .spark-axis span{flex:1;min-width:0;text-align:center;position:relative}
+  .spark-axis{position:relative}
+  .spark-axis span:first-child{text-align:left}
+  .spark-axis span:last-child{text-align:right}
   .month-labels{padding-right:25px}
   .spark-axis .current{font-weight:600;color:var(--text-2)}
   .untracked{display:inline-block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:5px;vertical-align:middle}
@@ -137,13 +141,13 @@
 <main class="wrap">
   <section aria-labelledby="weeklyHead">
     <h2 id="weeklyHead">Weekly <span>This week vs goal · last 13 weeks</span></h2>
-    <div class="chart-legend"><span><i class="key actual"></i>Bars = weekly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current partial week</span></div>
+    <div class="chart-legend"><span><i class="key actual"></i>Bars = weekly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter hatched bar = current partial week</span><span>Axis = weeks ago (0 = current week)</span></div>
     <div class="tiles" id="tiles"></div>
   </section>
 
   <section aria-labelledby="monthlyHead">
     <h2 id="monthlyHead">Monthly <span id="curMonth">This month vs goal · last 6 months</span></h2>
-    <div class="chart-legend"><span><i class="key actual"></i>Bars = monthly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter bar = current partial month</span><span>Gray = no goal set</span></div>
+    <div class="chart-legend"><span><i class="key actual"></i>Bars = monthly actual</span><span><i class="key goalkey"></i>Dashed line = goal</span><span><i class="key partial"></i>Lighter hatched bar = current partial month</span><span>Axis = months ago (0 = current month)</span><span>Gray = no goal set</span></div>
     <div class="tiles" id="monthly"></div>
   </section>
 
@@ -221,7 +225,7 @@
     var value=v==null?'—':(m.currency?money(v):String(v));
     return '<div class="tile"><div class="top"><div class="name">'+esc(m.name)+(m.isNew?'<span class="tag">New</span>':'')+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div><i class="dot '+st+'" title="'+(m.untracked?'Not tracked yet':statusText(st))+'" role="img" aria-label="'+(m.untracked?'Not tracked yet':statusText(st))+'"></i></div>'+
       '<div class="val '+(v==null?'missing':st)+'"'+(v==null?'':' title="'+esc(exact(v,m))+'"')+'>'+value+(m.untracked?'<span class="untracked">not tracked yet</span>':'')+'</div><div class="goal">Goal '+esc(m.goal)+'</div>'+
-      '<div class="spark" role="img" aria-label="'+esc(label+": "+desc+"; goal: "+m.target)+'"><div class="plot">'+bars+'<div class="goal-line" style="bottom:'+(m.target/max*100)+'%" title="Goal '+esc(m.goal)+'"><span>goal</span></div></div></div>'+(extra||('<div class="spark-axis"><span>'+esc(labels[0])+'</span><span class="current">this wk</span></div>'))+'</div>';
+      '<div class="spark" role="img" aria-label="'+esc(label+": "+desc+"; goal: "+m.target)+'"><div class="plot">'+bars+'<div class="goal-line" style="bottom:'+(m.target/max*100)+'%" title="Goal '+esc(m.goal)+'"><span>goal</span></div></div></div>'+(extra||('<div class="spark-axis" aria-hidden="true">'+labels.map(function(_,j){var ago=n-1-j;return '<span'+(ago===0?' class="current"':'')+'>'+([0,4,8,12].indexOf(ago)>=0?ago:'')+'</span>';}).join("")+'</div>'))+'</div>';
   }
   var weekLabels=[];for(var w=0;w<13;w++)weekLabels.push(fmt(addDays(cur,-7*(12-w))));
   document.getElementById("tiles").innerHTML=WEEKLY.map(function(m){return tile(m,13,"Last 13 weeks",weekLabels);}).join("");
@@ -247,7 +251,7 @@
     vals.forEach(function(x,i){
       var g=goals[i],s=col(x,i);
       var current=i===5;
-      labels+='<span'+(current?' class="current" style="font-weight:600"':'')+'>'+months[i]+(current?'<br>this mo':'')+'</span>';
+      labels+='<span'+(current?' class="current" style="font-weight:600"':'')+'>'+(([0,2,5].indexOf(5-i)>=0)?(5-i):'')+'</span>';
       goalRow+='<span title="'+esc(months[i]+" goal: "+(g==null?"none set":exact(g,m)))+'">'+(g==null?'—':shortGoal(g,m))+'</span>';
       if(x==null){bars+='<i class="empty"><b></b></i>';return;}
       var bottom=x<0?pos(x):pos(0),height=Math.abs(x)/range*100;
