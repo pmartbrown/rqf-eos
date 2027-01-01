@@ -6,227 +6,132 @@
 <meta name="theme-color" content="#0c1422">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RQF Scorecard">
-<title>RQF Weekly Scorecard · Q1 2027</title>
+<title>RQF Weekly Scorecard</title>
 <style>
   :root {
-    --bg: #f1f4f9; --surface: #ffffff; --surface-2: #f7f9fd;
-    --border: #e3e9f4; --border-mid: #c8d3e8;
-    --text: #0c1422; --text-2: #2d3f55; --muted: #607590; --faint: #96a8bf;
-    --accent: #b8900a; --accent-light: #fef3c7;
-    --green: #0a8f63; --green-bg: #eafaf4; --green-border: #6dd4b0;
-    --red: #c82020; --red-bg: #fef1f1; --red-border: #f0a0a0;
-    --pending-bg: #f1f4f9;
+    --bg:#f1f4f9; --surface:#ffffff; --surface-2:#f7f9fd; --border:#e3e9f4; --border-mid:#c8d3e8;
+    --text:#0c1422; --text-2:#2d3f55; --muted:#607590; --faint:#96a8bf;
+    --accent:#b8900a; --accent-light:#fef3c7;
+    --green:#0a8f63; --green-bg:#eafaf4; --green-border:#6dd4b0;
+    --red:#c82020; --red-bg:#fef1f1; --red-border:#f0a0a0;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 15px; line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .bar { height: 5px; background: linear-gradient(90deg, #7a5c00 0%, #c9a012 35%, #e8c040 60%, #c9a012 80%, #7a5c00 100%); }
-  header { background: #fff; border-bottom: 1px solid var(--border); padding: 18px 16px 14px; }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-  h1 { font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.3px; }
-  .motto { color: var(--accent); font-weight: 600; margin-top: 2px; }
-  .weekline { margin-top: 8px; color: var(--text-2); font-size: 14px; }
-  .weekline strong { color: var(--text); }
-  .notice {
-    margin-top: 10px; padding: 8px 12px; border-radius: 8px;
-    background: var(--accent-light); color: #6b5206; font-size: 13px; font-weight: 500;
-  }
-  main { padding: 14px 12px 28px; }
-  h2 { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 18px 4px 8px; }
-  h2:first-child { margin-top: 4px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(12,20,34,0.06); }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--border); }
-  thead th { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
-  tbody tr:last-child td { border-bottom: none; }
-  tr.group td { background: var(--surface-2); font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-2); padding: 7px 10px; }
-  .num { color: var(--faint); font-variant-numeric: tabular-nums; width: 26px; padding-right: 0; }
-  .metric { font-weight: 600; }
-  .detail { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-  .owner { color: var(--text-2); white-space: nowrap; }
-  .goal { color: var(--text); }
-  .goal small { display: block; color: var(--muted); font-size: 12px; }
-  .goal.unset { color: var(--muted); font-style: italic; }
-  td.c, th.c { text-align: center; }
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .pill.pending { background: var(--pending-bg); color: var(--muted); border: 1px dashed var(--border-mid); }
-  .pill.green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
-  .pill.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
-  .val { color: var(--muted); font-size: 12.5px; font-style: italic; white-space: nowrap; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 4px 0; font-size: 12.5px; color: var(--muted); }
-  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .hist th, .hist td { white-space: nowrap; padding: 8px 10px; font-size: 13px; }
-  .hist td.h, .hist th.h { text-align: center; color: var(--faint); }
-  .hist td.metric, .hist th.metric { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--border); white-space: normal; min-width: 170px; max-width: 240px; }
-  .hist th.metric { background: var(--surface-2); }
-  .hist tr.group td { position: sticky; left: 0; }
-  footer { max-width: 980px; margin: 0 auto; padding: 0 16px 28px; color: var(--muted); font-size: 12.5px; }
-  footer p + p { margin-top: 4px; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+  .bar{height:5px;background:linear-gradient(90deg,#7a5c00 0%,#c9a012 35%,#e8c040 60%,#c9a012 80%,#7a5c00 100%)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+  header{padding:18px 0 6px}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:24px;font-weight:700;letter-spacing:-0.3px;margin-top:3px}
+  .motto{color:var(--accent);font-weight:600;font-size:14px;margin-top:1px}
+  .weekline{margin-top:6px;color:var(--text-2);font-size:14px}
+  .weekline strong{color:var(--text)}
+  h2{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:20px 2px 8px}
+  h2 span{font-weight:500;letter-spacing:0;text-transform:none;font-size:12px;color:var(--faint)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}
+  .dot.pending{background:#fff;border:1.5px dashed var(--faint)}
+  .dot.green{background:var(--green)}
+  .dot.red{background:var(--red)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 2px 22px;font-size:12.5px;color:var(--muted)}
+  footer{color:var(--faint);font-size:12px;padding:0 2px 26px}
 
-  /* Phone layout: each metric becomes a compact block */
-  @media (max-width: 700px) {
-    .cur thead { display: none; }
-    .cur, .cur tbody, .cur tr, .cur td { display: block; width: 100%; }
-    .cur tr { padding: 10px 12px; border-bottom: 1px solid var(--border); position: relative; }
-    .cur tbody tr:last-child { border-bottom: none; }
-    .cur td { border: none; padding: 0; }
-    .cur td.num { display: none; }
-    .cur td.metric { padding-right: 84px; }
-    .cur td.status { position: absolute; top: 10px; right: 12px; width: auto; }
-    .cur tr.group { padding: 7px 12px; background: var(--surface-2); }
-    .cur tr.group td { background: transparent; padding: 0; }
-    .cur td.owner, .cur td.goal, .cur td.value { display: block; font-size: 13px; margin-top: 2px; }
-    .cur td.owner::before { content: "Owner: "; color: var(--muted); }
-    .cur td.goal::before { content: "Goal: "; color: var(--muted); font-style: normal; }
-    .cur td.value { display: none; }
-    .cur td.goal small { display: inline; }
-    .cur td.goal small::before { content: " "; }
-    h1 { font-size: 22px; }
-  }
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+  .tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 12px 10px;box-shadow:0 1px 3px rgba(12,20,34,0.06);display:flex;flex-direction:column;min-height:132px}
+  .tile .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+  .tile .name{font-size:13px;font-weight:600;color:var(--text-2);line-height:1.25}
+  .tile .name small{display:block;font-weight:500;font-size:11px;color:var(--faint);margin-top:1px}
+  .tile .dot{flex:none;margin:3px 0 0 0}
+  .tile .val{font-size:30px;font-weight:700;letter-spacing:-0.5px;color:var(--faint);margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .tile .goal{font-size:12px;color:var(--muted);margin-top:2px}
+  .spark{margin-top:auto;padding-top:8px;display:flex;align-items:flex-end;gap:3px;height:30px}
+  .spark i{flex:1;height:3px;border-radius:2px;background:var(--border-mid);opacity:.7}
+  .spark i.now{background:var(--accent);opacity:.55}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6b5206;background:var(--accent-light);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
+  .q1{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:760px){.q1{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+  .qcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(12,20,34,0.06)}
+  .qcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .qcard .name{font-size:14px;font-weight:600;color:var(--text-2)}
+  .qcard .name small{display:block;font-weight:500;font-size:11.5px;color:var(--faint)}
+  .qcard .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+  .qcard .val{font-size:26px;font-weight:700;color:var(--faint);line-height:1.1}
+  .qcard .goal{font-size:13px;color:var(--muted)}
+  .qcard .goal strong{color:var(--text);font-weight:700}
+  .track{position:relative;height:8px;border-radius:999px;background:var(--border);margin-top:10px}
+  .track .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--green)}
+  .track .pace{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text-2);opacity:.35;border-radius:1px}
 </style>
 </head>
 <body>
 <div class="bar"></div>
-<header>
-  <div class="wrap">
-    <div class="eyebrow">Real Quick Funds · EOS</div>
-    <h1>Weekly Scorecard · Q1 2027</h1>
-    <div class="motto">“Fund the 3%ers!”</div>
-    <div class="weekline">Current week: <strong id="curWeek">—</strong></div>
-    <div class="notice">Values are pending live data. Goals come from the 2027 Annual Planning Offsite (Dec 28–30) and the Dec 31 follow-up decisions.</div>
-  </div>
+
+<header class="wrap">
+  <div class="eyebrow">Real Quick Funds · EOS</div>
+  <h1>Weekly Scorecard</h1>
+  <div class="motto">“Fund the 3%ers!”</div>
+  <div class="weekline">Week of <strong id="curWeek">—</strong></div>
 </header>
-
 <main class="wrap">
-  <h2>Current week</h2>
-  <div class="card">
-    <table class="cur" id="current">
-      <thead>
-        <tr>
-          <th class="num">#</th>
-          <th>Metric</th>
-          <th>Owner</th>
-          <th>Weekly goal</th>
-          <th class="c">This week</th>
-          <th class="c">Status</th>
-        </tr>
-      </thead>
-      <tbody id="curBody"></tbody>
-    </table>
-  </div>
-  <div class="legend">
-    <span><span class="pill green">Green</span> met goal</span>
-    <span><span class="pill red">Red</span> missed goal</span>
-    <span><span class="pill pending">Pending</span> no live data yet</span>
-  </div>
+  <h2>Weekly <span>This week vs goal · last 13 weeks</span></h2>
+  <div class="tiles" id="tiles"></div>
 
-  <h2>Last 13 weeks</h2>
-  <div class="card scroll">
-    <table class="hist" id="history">
-      <thead id="histHead"></thead>
-      <tbody id="histBody"></tbody>
-    </table>
+  <h2>Q1 Goals <span>Quarter to date · through Mar 31</span></h2>
+  <div class="q1" id="q1"></div>
+
+  <div class="legend">
+    <span><i class="dot green"></i>Met goal</span>
+    <span><i class="dot red"></i>Missed goal</span>
+    <span><i class="dot pending"></i>Waiting for live data</span>
   </div>
 </main>
-
-<footer>
-  <p>Rule: every metric has one owner, one weekly number, and one green/red threshold, reviewed in the weekly L10.</p>
-  <p>Metrics marked “Set at kickoff” had no Q1 goal locked at the offsite. Quarterly goals are tracked as running totals through Mar 31, 2027.</p>
-</footer>
-
+<footer class="wrap">Values show “—” until live data is connected. Goals are the current Strety goals plus the 2027 offsite Q1 goals.</footer>
 <script>
-  // Q1 2027 scorecard metrics, in display order.
-  // group: section heading. goal: weekly goal text. note: extra goal detail.
-  var METRICS = [
-    { group: "Rock-linked leading indicators" },
-    { name: "New + reactivated S/A/B contacts", detail: "2nd or later conversation only · Production rock leading measure · Claire tags tiers", owner: "Paul", goal: "25 / week", note: "starting target, recalibrate end of Jan" },
-    { name: "Locked-up capital recovered", detail: "Debt >30 days overdue · Rock: Recover Locked-Up Debt", owner: "Justin (Keefer assists)", goal: "$300k in Q1", note: "of ~$765k pool" },
-    { name: "Active debtors with a next action", detail: "Rock: Recover Locked-Up Debt", owner: "Justin (Keefer assists)", goal: "Set at kickoff", unset: true },
-    { name: "LP investor calls held", detail: "Rock: Lower Cost of Capital", owner: "Paul", goal: "Set at kickoff", note: "Q1 actions: 3+ events, 100 contacts", unset: true },
-    { name: "New LP dollars wired", detail: "Rez Gap Plus, LP · Rock: Lower Cost of Capital", owner: "Paul", goal: "$1.0M by Mar 31" },
-    { name: "Weekly team trainings held", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "1 / week", note: "12 in Q1" },
-    { name: "Role-clarity documents delivered", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "Every team member by Mar 31" },
-    { name: "Team members who can state the values", detail: "Rock: Raise the Team GPA", owner: "Justin", goal: "Everyone by Mar 31" },
 
-    { group: "Production and funding" },
-    { name: "Gross production", detail: "Rock: New Business / Production (lagging measure)", owner: "Paul", goal: "$195k in Q1" },
-    { name: "Transactional deals received", detail: "EMD, Double Close, Stack, Echo", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
-    { name: "Transactional deals approved", detail: "", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
-    { name: "Transactional deals funded", detail: "VOFs counted separately", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
-    { name: "VOF deals funded", detail: "Verification of funds", owner: "Justin / Alfonso", goal: "Set at kickoff", unset: true },
-    { name: "First-time vs. repeat borrowers: deals received", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
-    { name: "First-time vs. repeat borrowers: deals funded", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
-    { name: "First-time vs. repeat borrower ratio", detail: "New Dec 30", owner: "Justin", goal: "Set at kickoff", unset: true },
-    { name: "Primary lending deals received", detail: "DSCR & Hard Money, tracked separately", owner: "Justin / Team", goal: "Set at kickoff", unset: true },
-    { name: "Primary lending loans funded", detail: "DSCR & Hard Money, tracked separately", owner: "Justin / Team", goal: "Set at kickoff", unset: true },
-    { name: "Capital deployed", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
-    { name: "Capital utilization vs. cash float", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
-
-    { group: "Revenue and growth" },
-    { name: "Total cash revenue collected", detail: "RQF + BPA + Primary", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
-    { name: "Referral payouts", detail: "", owner: "Paul / Finance", goal: "Set at kickoff", unset: true },
-    { name: "RQF social media posts", detail: "Same post on several platforms counts once", owner: "Team / Auto", goal: "Set at kickoff", unset: true },
-    { name: "Funding Hub posts", detail: "", owner: "Team / Auto", goal: "Set at kickoff", unset: true },
-    { name: "Funding Hub Free/VIP members added", detail: "", owner: "Paul / Justin", goal: "Set at kickoff", unset: true },
-    { name: "Active TC / partner deals received", detail: "", owner: "Paul / Justin", goal: "Set at kickoff", unset: true }
+  var WEEKLY = [
+    { name: "New Deal Submissions", goal: "\u2265 15" },
+    { name: "Approved Deals", goal: "\u2265 3" },
+    { name: "Funded Deals (Non VoF)", goal: "\u2265 2" },
+    { name: "Funded Deals (VoF)", goal: "\u2265 1" },
+    { name: "Capital Deployed", goal: "\u2265 $500,000" },
+    { name: "Gross Revenue Collected", goal: "\u2265 $10,000" },
+    { name: "Social Media Posts", goal: "\u2265 5", note: "RQF + Funding Hub" },
+    { name: "Primary Lending Referrals", goal: "\u2265 3" },
+    { name: "New Prem & VIP Bird Dogs", goal: "\u2265 2" },
+    { name: "Team Members Posting in Skool", goal: "\u2265 3" },
+    { name: "Total Capital Funded", goal: "\u2265 $2,000,000", note: "Monthly" },
+    { name: "New or Reactivated S/A/B Contacts", goal: "\u2265 25", note: "2nd+ conversation \u00b7 reset end of Jan", isNew: true }
   ];
+  var Q1 = [
+    { name: "Gross Production", goal: "$195k", note: "Q1 goal" },
+    { name: "Locked-Up Capital Recovered", goal: "$300k", note: "Q1 goal" },
+    { name: "New LP Dollars Wired", goal: "$1.0M", note: "Q1 goal \u00b7 Rez Gap Plus" }
+  ];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+  function denverToday(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Denver"}));}
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(d){return MON[d.getMonth()]+" "+d.getDate();}
+  function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  var cur=mondayOf(denverToday()), curEnd=addDays(cur,6);
+  document.getElementById("curWeek").textContent=fmt(cur)+" \u2013 "+fmt(curEnd)+", "+curEnd.getFullYear();
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // Weeks start Monday, in Mountain Time.
-  function mondayOf(d) {
-    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    var dow = (x.getDay() + 6) % 7;
-    x.setDate(x.getDate() - dow);
-    return x;
-  }
-  function denverToday() {
-    var s = new Date().toLocaleString("en-US", { timeZone: "America/Denver" });
-    return new Date(s);
-  }
-  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate(); }
-  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  var spark=""; for (var i=0;i<13;i++) spark += '<i'+(i===12?' class="now"':'')+'></i>';
+  document.getElementById("tiles").innerHTML = WEEKLY.map(function(m){
+    return '<div class="tile"><div class="top"><div class="name">'+esc(m.name)+(m.isNew?'<span class="tag">New</span>':'')+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div><i class="dot pending" title="Waiting for live data"></i></div>'+
+      '<div class="val">\u2014</div><div class="goal">Goal '+esc(m.goal)+'</div>'+
+      '<div class="spark" aria-label="Last 13 weeks">'+spark+'</div></div>';
+  }).join("");
+  // Q1 pace marker: share of Q1 elapsed (Jan 1 - Mar 31, 2027)
+  var q1Start=new Date(2027,0,1), q1End=new Date(2027,3,1), today=denverToday();
+  var pace=Math.max(0,Math.min(1,(today-q1Start)/(q1End-q1Start)));
+  document.getElementById("q1").innerHTML = Q1.map(function(m){
+    return '<div class="qcard"><div class="top"><div class="name">'+esc(m.name)+'<small>'+esc(m.note)+'</small></div><i class="dot pending" title="Waiting for live data"></i></div>'+
+      '<div class="row"><div class="val">\u2014</div><div class="goal">Goal <strong>'+esc(m.goal)+'</strong></div></div>'+
+      '<div class="track"><div class="fill"></div><div class="pace" style="left:'+(pace*100).toFixed(1)+'%" title="Where Q1 is today"></div></div></div>';
+  }).join("");
 
-  var cur = mondayOf(denverToday());
-  var curEnd = addDays(cur, 6);
-  document.getElementById("curWeek").textContent = fmt(cur) + " – " + fmt(curEnd) + ", " + curEnd.getFullYear();
-
-  var n = 0, curHtml = "", histHtml = "";
-  METRICS.forEach(function (m) {
-    if (m.group) {
-      curHtml += '<tr class="group"><td colspan="6">' + esc(m.group) + '</td></tr>';
-      histHtml += '<tr class="group"><td class="metric">' + esc(m.group) + '</td><td colspan="13"></td></tr>';
-      return;
-    }
-    n++;
-    var goal = '<span class="goal' + (m.unset ? ' unset' : '') + '">' + esc(m.goal) + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</span>';
-    curHtml += '<tr>' +
-      '<td class="num">' + n + '</td>' +
-      '<td class="metric">' + esc(m.name) + (m.detail ? '<span class="detail">' + esc(m.detail) + '</span>' : '') + '</td>' +
-      '<td class="owner">' + esc(m.owner) + '</td>' +
-      '<td>' + goal + '</td>' +
-      '<td class="c value"><span class="val">Pending live data</span></td>' +
-      '<td class="c status"><span class="pill pending">Pending</span></td>' +
-      '</tr>';
-    var cells = "";
-    for (var i = 0; i < 13; i++) cells += '<td class="h">–</td>';
-    histHtml += '<tr><td class="metric">' + n + '. ' + esc(m.name) + '</td>' + cells + '</tr>';
-  });
-  document.getElementById("curBody").innerHTML = curHtml;
-
-  var head = '<tr><th class="metric">Metric</th>';
-  for (var w = 13; w >= 1; w--) head += '<th class="h">' + fmt(addDays(cur, -7 * w)) + '</th>';
-  head += '</tr>';
-  document.getElementById("histHead").innerHTML = head;
-  document.getElementById("histBody").innerHTML = histHtml;
 </script>
 </body>
 </html>
